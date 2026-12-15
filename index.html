@@ -136,13 +136,28 @@ label.field{display:grid;gap:5px;font-size:12px;color:var(--muted);font-weight:6
 .quick-btn{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 11px;font-size:12px;cursor:pointer;color:var(--ink)}
 .quick-btn:hover{border-color:#cbdacf;background:var(--green2)}
 
-.modal-backdrop{position:fixed;inset:0;background:rgba(23,63,48,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
-.modal{background:#fff;border-radius:14px;max-width:880px;width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:var(--shadow);margin:auto}
+/* ---- MODAL: capa superior aislada ---- */
+#modal-root{position:relative;z-index:9999;isolation:isolate}
+.modal-backdrop{
+  position:fixed;inset:0;
+  z-index:9999;
+  background:rgba(23,63,48,.5);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+}
+.modal{
+  position:relative;z-index:10000;
+  background:#fff;border-radius:14px;
+  max-width:880px;width:100%;max-height:90vh;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow);margin:auto;
+  visibility:visible;opacity:1;
+}
 .modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);flex:none}
 .modal-head h2{margin:0;font-size:17px}
 .modal-body{padding:20px 22px;overflow:auto;flex:1}
 .modal-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;flex:none}
-#toasts{position:fixed;right:20px;bottom:20px;display:grid;gap:10px;z-index:60}
+#toasts{position:fixed;right:20px;bottom:20px;display:grid;gap:10px;z-index:10050}
 .toast{background:var(--green-900);color:#fff;padding:12px 16px;border-radius:10px;font-size:13px;box-shadow:var(--shadow);animation:tin .2s ease}
 .toast.error{background:#8a2b2b}
 @keyframes tin{from{opacity:0;transform:translateY(6px)}}
@@ -189,6 +204,7 @@ label.field{display:grid;gap:5px;font-size:12px;color:var(--muted);font-weight:6
 .cal-event.solicitud{background:#edf4ef;color:#326b4d}
 .cal-event.remision{background:#f3ecfa;color:#6a3f9b}
 .cal-event.post{background:#e8f5f0;color:#1f6b4a}
+.cal-event.pago{background:#fef3c7;color:#7c5a10}
 
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
 .tab{border:0;background:transparent;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent}
@@ -255,6 +271,7 @@ label.field{display:grid;gap:5px;font-size:12px;color:var(--muted);font-weight:6
       <a href="#/clientes" data-view="clientes"><span aria-hidden="true">♙</span> Clientes</a>
       <a href="#/propuestas" data-view="propuestas"><span aria-hidden="true">▧</span> Propuestas</a>
       <a href="#/facturacion" data-view="facturacion"><span aria-hidden="true">$</span> Facturación</a>
+      <a href="#/pagos" data-view="pagos"><span aria-hidden="true">◉</span> Pagos / Tienda</a>
       <a href="#/documentos" data-view="documentos"><span aria-hidden="true">▥</span> Documentos</a>
       <a href="#/kanban" data-view="kanban"><span aria-hidden="true">▦</span> Kanban</a>
       <a href="#/calendario" data-view="calendario"><span aria-hidden="true">▣</span> Calendario</a>
@@ -297,6 +314,8 @@ label.field{display:grid;gap:5px;font-size:12px;color:var(--muted);font-weight:6
 <button class="fab-assistant" id="fab-assistant" aria-label="Abrir asistente">ASISTENTE</button>
 <div id="overlay"></div>
 <div id="toasts" aria-live="polite"></div>
+
+<!-- #modal-root SIEMPRE fuera de .shell y al final del body -->
 <div id="modal-root"></div>
 
 <script>
@@ -344,7 +363,8 @@ const DB = {
     telefono:'+1 (809) 555-0100',
     correo:'info@bgic.do',
     web:'www.bgic.do',
-    moneda:'USD'
+    moneda:'USD',
+    paypalAccount:'fedorabueno@gmail.com'
   },
   clientes: [
     {id:'BG-CLI-008', nombre:'Institución Educativa Norte', contacto:'Dirección administrativa', correo:'contacto@ienorte.edu.do', rnc:'1-01-12345-6', relacion:'Prospecto', idioma:'Español'},
@@ -378,6 +398,11 @@ const DB = {
     {id:'F-2026-003', ncf:'', clienteId:'BG-CLI-005', propuestaId:'PROP-024', fecha:'2026-12-10', vencimiento:'2027-01-09', estado:'borrador',
       lineas:[{desc:'Control de proyecto', cant:1, precio:4000, itbis:true}],
       pagos:[]}
+  ],
+  pagos: [
+    {id:'PAY-001', fecha:'2026-12-10', cliente:'Grupo Empresarial Delta', concepto:'Diagnóstico ISO 9001', monto:8500, estado:'completado', reciboUrl:'#'},
+    {id:'PAY-002', fecha:'2026-12-12', cliente:'Centro Logístico Caribe', concepto:'Evaluación de riesgos laborales', monto:6500, estado:'completado', reciboUrl:'#'},
+    {id:'PAY-003', fecha:'2026-12-15', cliente:'Institución Educativa Norte', concepto:'Estudio de suelos', monto:3200, estado:'pendiente', reciboUrl:'#'}
   ],
   documentos: [
     {id:'DOC-001', nombre:'Propuesta ISO 9001', tipo:'Propuesta', clienteId:'BG-CLI-007', formato:'PDF', estado:'Aprobado', fecha:'2026-12-14', origen:'Google Drive'},
@@ -446,7 +471,8 @@ const DB = {
     {id:'gdrive', nombre:'Google Drive', desc:'Fuente de propuestas, entregables y documentos.', estado:'conectado', apiKey:'••••••', workspace:'BGIC/Documentos', ultimaSync:'2026-12-15 08:10', intervalo:'1 hora', webhook:''},
     {id:'obsidian', nombre:'Obsidian', desc:'Vault de notas y alcances.', estado:'desconectado', apiKey:'', workspace:'', ultimaSync:'', intervalo:'Manual', webhook:''},
     {id:'openai', nombre:'OpenAI', desc:'Generación documental (GPT-4o).', estado:'conectado', apiKey:'sk-••••••', workspace:'org-bgic', ultimaSync:'2026-12-15 09:00', intervalo:'Manual', webhook:''},
-    {id:'anthropic', nombre:'Anthropic', desc:'Generación documental (Claude).', estado:'conectado', apiKey:'sk-ant-••••••', workspace:'workspace-bgic', ultimaSync:'2026-12-15 09:00', intervalo:'Manual', webhook:''}
+    {id:'anthropic', nombre:'Anthropic', desc:'Generación documental (Claude).', estado:'conectado', apiKey:'sk-ant-••••••', workspace:'workspace-bgic', ultimaSync:'2026-12-15 09:00', intervalo:'Manual', webhook:''},
+    {id:'paypal', nombre:'PayPal', desc:'Cobros de la tienda BGIC (fedorabueno@gmail.com).', estado:'conectado', apiKey:'••••••', workspace:'fedorabueno@gmail.com', ultimaSync:'2026-12-15 10:00', intervalo:'Webhook', webhook:'/api/paypal/webhook'}
   ],
   kanban: [
     {id:'K-001', titulo:'Institución Educativa Norte — Ingeniería civil', clienteId:'BG-CLI-008', tipo:'Solicitud', ref:'BG-2026-012', estado:'por_revisar', prioridad:'Alta', fecha:'2026-12-14'},
@@ -590,6 +616,7 @@ function calendarEvents(){
   DB.solicitudes.forEach(s => evs.push({date:s.fecha, title:'Solicitud '+s.ref, type:'solicitud', ref:s.ref}));
   DB.remisiones.forEach(r => evs.push({date:r.fecha, title:'Remisión '+r.id, type:'remision', ref:r.id}));
   DB.socialPosts.filter(p => p.fecha && p.estado === 'programado').forEach(p => evs.push({date:p.fecha, title:'Post '+p.id, type:'post', ref:p.id}));
+  DB.pagos.filter(p => p.fecha).forEach(p => evs.push({date:p.fecha, title:'Pago '+p.id, type:'pago', ref:p.id}));
   return evs;
 }
 function eventsByDate(){
@@ -627,7 +654,8 @@ const PILL = {
   'En preparación':'warn','Enviada':'info','En revisión':'gray',
   'Aprobado':'ok','Pendiente':'warn','Rechazado':'danger','En proceso':'info',
   'Listo con IA':'ok','Generando':'info',
-  'publicado':'ok','programado':'info','borrador':'gray','error':'danger'
+  'publicado':'ok','programado':'info','borrador':'gray','error':'danger',
+  'completado':'ok','pendiente':'warn','reembolsado':'danger'
 };
 const PILL_ESTADO = {borrador:'gray', emitida:'info', pagada:'ok', vencida:'danger', anulada:'danger'};
 function pill(text, cls){ return `<span class="pill ${cls ?? PILL[text] ?? 'gray'}">${esc(text)}</span>`; }
@@ -1494,6 +1522,7 @@ function renderDashboard(){
     {label:'Borradores', value: estados.borrador, color:'#69766e'}
   ];
   const postsProg = DB.socialPosts.filter(p => p.estado === 'programado').length;
+  const pagosTotal = DB.pagos.reduce((s,p) => s + (Number(p.monto) || 0), 0);
   return `
     <div class="heading">
       <div>
@@ -1506,8 +1535,8 @@ function renderDashboard(){
     <div class="cards">
       <div class="card"><div class="metric-label">Solicitudes recibidas</div><div class="metric">${sol.length}</div><div class="delta">${porRevisar} pendientes de clasificación</div></div>
       <div class="card"><div class="metric-label">Clientes registrados</div><div class="metric">${String(DB.clientes.length).padStart(2,'0')}</div><div class="delta">Cartera activa</div></div>
-      <div class="card"><div class="metric-label">Propuestas pendientes</div><div class="metric">${String(propPend).padStart(2,'0')}</div><div class="delta">Requieren seguimiento</div></div>
-      <div class="card"><div class="metric-label">Por cobrar (USD)</div><div class="metric" style="font-size:22px">${fmtMoney(porCobrar)}</div><div class="delta">${vencidas} factura${vencidas === 1 ? '' : 's'} vencida${vencidas === 1 ? '' : 's'} · ${postsProg} posts programados</div></div>
+      <div class="card"><div class="metric-label">Por cobrar (USD)</div><div class="metric" style="font-size:22px">${fmtMoney(porCobrar)}</div><div class="delta">${vencidas} factura${vencidas === 1 ? '' : 's'} vencida${vencidas === 1 ? '' : 's'}</div></div>
+      <div class="card"><div class="metric-label">Pagos recibidos (USD)</div><div class="metric" style="font-size:22px">${fmtMoney(pagosTotal)}</div><div class="delta">${DB.pagos.length} pagos · ${postsProg} posts programados</div></div>
     </div>
     <div class="grid2" style="margin-bottom:24px">
       <div class="panel">
@@ -1532,7 +1561,7 @@ function renderDashboard(){
         <div class="activity">
           <div class="activity-item"><i class="dot"></i><div><strong>Nueva solicitud recibida</strong><span>Ingeniería civil · hace 2 horas</span></div></div>
           <div class="activity-item"><i class="dot"></i><div><strong>Documento subido desde Google Drive</strong><span>Propuesta ISO 9001 · hace 2 días</span></div></div>
-          <div class="activity-item"><i class="dot"></i><div><strong>Publicación programada en redes</strong><span>LinkedIn · 18/12/2026 10:00</span></div></div>
+          <div class="activity-item"><i class="dot"></i><div><strong>Pago recibido por PayPal</strong><span>PAY-001 · hace 5 días</span></div></div>
         </div>
       </div>
     </div>`;
@@ -1750,6 +1779,7 @@ function renderCalendario(){
         <span class="cal-event solicitud" style="display:inline-block;padding:2px 8px">Solicitud</span>
         <span class="cal-event remision" style="display:inline-block;padding:2px 8px">Remisión</span>
         <span class="cal-event post" style="display:inline-block;padding:2px 8px">Post</span>
+        <span class="cal-event pago" style="display:inline-block;padding:2px 8px">Pago</span>
       </div>
     </div>`;
 }
@@ -2061,7 +2091,80 @@ function renderFacturaDetalle(id){
 }
 
 /* =========================================================
-   15. CONFIGURACIÓN
+   15. PAGOS / TIENDA (PayPal)
+   ========================================================= */
+async function renderPagos(){
+  let pagos = [];
+  let apiOk = false;
+  try {
+    const res = await fetch('/api/paypal/payments', { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data)) { pagos = data; apiOk = true; }
+    }
+  } catch (e) { /* sin backend todavía */ }
+  if (!apiOk) pagos = DB.pagos;
+
+  const total = pagos.reduce((s,p) => s + (Number(p.monto) || 0), 0);
+  const completados = pagos.filter(p => (p.estado || 'completado') === 'completado').length;
+  const pendientes = pagos.filter(p => p.estado === 'pendiente').length;
+
+  const filas = pagos.length
+    ? pagos.map(p => `
+        <tr>
+          <td>${esc(p.id)}</td>
+          <td>${fmtDate(p.fecha)}</td>
+          <td>${esc(p.cliente || '—')}</td>
+          <td>${esc(p.concepto || 'Tienda BGIC')}</td>
+          <td class="num">${fmtMoney(p.monto)}</td>
+          <td>${pill(cap(p.estado || 'completado'), PILL[p.estado || 'completado'] || 'ok')}</td>
+          <td>${p.reciboUrl && p.reciboUrl !== '#'
+            ? `<a class="link" href="${esc(p.reciboUrl)}" target="_blank" rel="noopener">Recibo</a>`
+            : '<span class="muted">—</span>'}</td>
+        </tr>`).join('')
+    : `<tr><td colspan="7"><div class="empty">Sin pagos registrados todavía.</div></td></tr>`;
+
+  const cuenta = DB.company.paypalAccount || 'fedorabueno@gmail.com';
+
+  return `
+    <div class="heading">
+      <div>
+        <div class="eyebrow">Tienda BGIC</div>
+        <h1>Pagos / Tienda</h1>
+        <p class="sub">Cobros recibidos por PayPal reflejados en el panel.</p>
+      </div>
+      <div class="actions">
+        <span class="pill ${apiOk ? '' : 'info'}">${apiOk ? 'PayPal · en vivo' : 'PayPal · local'}</span>
+        <span class="pill gray">Cuenta: ${esc(cuenta)}</span>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="metric-label">Pagos totales</div><div class="metric">${pagos.length}</div><div class="delta">${completados} completados · ${pendientes} pendientes</div></div>
+      <div class="card"><div class="metric-label">Ingresos (USD)</div><div class="metric" style="font-size:20px">${fmtMoney(total)}</div><div class="delta">Suma de pagos recibidos</div></div>
+      <div class="card"><div class="metric-label">Cuenta receptora</div><div class="metric" style="font-size:14px;word-break:break-all">${esc(cuenta)}</div><div class="delta">PayPal Business</div></div>
+      <div class="card"><div class="metric-label">Estado API</div><div class="metric" style="font-size:18px">${apiOk ? 'Conectada' : 'Pendiente'}</div><div class="delta">${apiOk ? '/api/paypal/payments' : 'Configura las Vercel Functions'}</div></div>
+    </div>
+
+    ${!apiOk ? `<div class="panel" style="border-color:#cfe0f3;background:#f3f8fd;margin-bottom:18px">
+      <b>Integración PayPal lista para activar.</b>
+      <p class="muted" style="font-size:13px;margin:6px 0 0">
+        Cuando despliegues las funciones <code>api/paypal/orders.js</code>, <code>api/paypal/capture.js</code> y <code>api/paypal/payments.js</code> en tu repo,
+        los pagos aparecerán en vivo. Configura <code>PAYPAL_CLIENT_ID</code> y <code>PAYPAL_CLIENT_SECRET</code> en Vercel → Settings → Environment Variables.
+      </p>
+    </div>` : ''}
+
+    <div class="panel table-wrap">
+      <div class="panel-head"><h2>Pagos recibidos</h2><span class="pill gray">${pagos.length} pagos</span></div>
+      <table>
+        <thead><tr><th>ID</th><th>Fecha</th><th>Cliente</th><th>Concepto</th><th class="num">Monto</th><th>Estado</th><th>Recibo</th></tr></thead>
+        <tbody>${filas}</tbody>
+      </table>
+    </div>`;
+}
+
+/* =========================================================
+   16. CONFIGURACIÓN
    ========================================================= */
 function renderConfiguracion(){
   const tabs = [
@@ -2112,6 +2215,10 @@ function renderConfiguracion(){
             </select>
           </label>
         </div>
+        <label class="field" style="margin-top:12px">Cuenta PayPal receptora
+          <input id="co-paypal" type="email" value="${esc(co.paypalAccount || '')}" placeholder="correo@paypal.com">
+        </label>
+        <p class="muted" style="font-size:12px;margin:6px 0 0">Los pagos de la tienda se reflejan en el módulo Pagos / Tienda.</p>
         <button class="btn" style="margin-top:14px" data-action="save-company">Guardar datos</button>
       </div>
 
@@ -2177,8 +2284,9 @@ function renderConfiguracion(){
       {id:'r2', t:'Cuando una factura vence, crear tarea de cobro y notificar al asistente.', on:true},
       {id:'r3', t:'Cuando se registra una solicitud, crear tarjeta en Kanban en "Por revisar".', on:true},
       {id:'r4', t:'Cuando se programa una publicación, crear evento en Google Calendar.', on:true},
-      {id:'r5', t:'Cuando un cliente queda sin respuesta 72h, escalar prioridad.', on:false},
-      {id:'r6', t:'Enviar resumen semanal por correo (lunes 08:00).', on:false}
+      {id:'r5', t:'Cuando se recibe un pago PayPal, crear registro en el módulo Pagos.', on:true},
+      {id:'r6', t:'Cuando un cliente queda sin respuesta 72h, escalar prioridad.', on:false},
+      {id:'r7', t:'Enviar resumen semanal por correo (lunes 08:00).', on:false}
     ];
     body = `
       <div class="panel" style="max-width:820px">
@@ -2249,7 +2357,8 @@ function saveCompany(){
     telefono: g('co-telefono'),
     correo: g('co-correo'),
     web: g('co-web'),
-    moneda: document.getElementById('co-moneda')?.value || 'USD'
+    moneda: document.getElementById('co-moneda')?.value || 'USD',
+    paypalAccount: g('co-paypal') || DB.company.paypalAccount
   };
   const sf = document.getElementById('side-foot');
   if(sf) sf.innerHTML = `${esc(DB.company.nombre)}<br>Panel interno`;
@@ -2351,7 +2460,7 @@ function openIntegrationModal(id){
         </label>
         <label class="field">Intervalo de sincronización
           <select id="int-intervalo">
-            ${['5 min','15 min','1 hora','Manual'].map(o => `<option ${data.intervalo === o ? 'selected' : ''}>${o}</option>`).join('')}
+            ${['5 min','15 min','1 hora','Manual','Webhook'].map(o => `<option ${data.intervalo === o ? 'selected' : ''}>${o}</option>`).join('')}
           </select>
         </label>
       </div>
@@ -2393,7 +2502,7 @@ function toggleIntegracion(id){
 }
 
 /* =========================================================
-   16. KANBAN
+   17. KANBAN
    ========================================================= */
 function openKanbanCardModal(id){
   const k = DB.kanban.find(x => x.id === id);
@@ -2422,19 +2531,19 @@ function openKanbanCardModal(id){
 }
 
 /* =========================================================
-   17. ASISTENTE
+   18. ASISTENTE
    ========================================================= */
 function globalSummaryHtml(){
   const porRevisar = DB.solicitudes.filter(s => s.estado === 'Por revisar').length;
   const vencidas = DB.facturas.filter(f => estadoFactura(f) === 'vencida').length;
   const postsProg = DB.socialPosts.filter(p => p.estado === 'programado').length;
-  const remPend = DB.remisiones.length;
+  const pagosPend = DB.pagos.filter(p => p.estado === 'pendiente').length;
   return `
     <div class="global-grid">
       <div class="global-tile"><b>${porRevisar}</b><span>Solicitudes</span></div>
       <div class="global-tile"><b>${vencidas}</b><span>Facturas venc.</span></div>
       <div class="global-tile"><b>${postsProg}</b><span>Posts prog.</span></div>
-      <div class="global-tile"><b>${remPend}</b><span>Remisiones</span></div>
+      <div class="global-tile"><b>${pagosPend}</b><span>Pagos pend.</span></div>
     </div>`;
 }
 function clientTasksHtml(){
@@ -2510,6 +2619,14 @@ function serviciosTasksHtml(){
   if(!t.length) return `<div class="empty">Sin documentación en generación.</div>`;
   return t.map(x => `<div class="task"><div class="task-title">${esc(x.title)}</div><div class="task-sub">${esc(x.sub)}</div></div>`).join('');
 }
+function pagosTasksHtml(){
+  const pend = DB.pagos.filter(p => p.estado === 'pendiente');
+  if(!pend.length) return `<div class="empty">Sin pagos pendientes.</div>`;
+  return pend.map(p => `<div class="task">
+    <div class="task-title">${esc(p.id)} · ${fmtMoney(p.monto)}</div>
+    <div class="task-sub">${esc(p.cliente || '—')} · ${esc(p.concepto || 'Tienda BGIC')} · ${fmtDate(p.fecha)}</div>
+  </div>`).join('');
+}
 function quickActionsHtml(){
   return `<div class="quick-list">
     <button class="quick-btn" data-action="new-client">＋ Añadir cliente</button>
@@ -2532,6 +2649,7 @@ function renderAssistant(){
   else if(view === 'calendario') moduleTasks = calendarioTasksHtml();
   else if(view === 'redes') moduleTasks = redesTasksHtml();
   else if(view === 'servicios') moduleTasks = serviciosTasksHtml();
+  else if(view === 'pagos') moduleTasks = pagosTasksHtml();
   else moduleTasks = `<div class="empty">Abre un módulo para ver su trabajo pendiente.</div>`;
   body.innerHTML = `
     <div>
@@ -2549,13 +2667,13 @@ function renderAssistant(){
 }
 
 /* =========================================================
-   18. ROUTER
+   19. ROUTER
    ========================================================= */
 const LABELS = {
   dashboard:'Resumen general', solicitudes:'Solicitudes', clientes:'Clientes',
-  propuestas:'Propuestas', facturacion:'Facturación', documentos:'Documentos',
-  kanban:'Kanban', calendario:'Calendario', redes:'Redes Sociales',
-  servicios:'Servicios', configuracion:'Configuración'
+  propuestas:'Propuestas', facturacion:'Facturación', pagos:'Pagos / Tienda',
+  documentos:'Documentos', kanban:'Kanban', calendario:'Calendario',
+  redes:'Redes Sociales', servicios:'Servicios', configuracion:'Configuración'
 };
 const routes = {
   dashboard: renderDashboard,
@@ -2563,6 +2681,7 @@ const routes = {
   clientes: () => listView('clientes', { action: `<button class="btn" data-action="new-client">＋ Añadir cliente</button>` }),
   propuestas: () => listView('propuestas', { action: `<button class="btn" data-action="new-propuesta">＋ Nueva propuesta</button>` }),
   facturacion: (param) => param ? renderFacturaDetalle(param) : renderFacturacion(),
+  pagos: renderPagos,
   documentos: renderDocumentos,
   kanban: renderKanban,
   calendario: renderCalendario,
@@ -2583,11 +2702,14 @@ function closeDrawers(){
   if(asst) asst.classList.remove('open');
   if(ov) ov.classList.remove('show');
 }
-function router(){
+async function router(){
   const {view, param} = parseHash();
   const key = routes[view] ? view : 'dashboard';
   const viewEl = $('#view');
-  viewEl.innerHTML = routes[key](param);
+  closeModal();
+  const result = routes[key](param);
+  const html = (result && typeof result.then === 'function') ? await result : result;
+  viewEl.innerHTML = html;
   $$('#nav a').forEach(a => {
     const active = a.dataset.view === key;
     a.classList.toggle('active', active);
@@ -2603,7 +2725,7 @@ function router(){
 }
 
 /* =========================================================
-   19. EVENTOS
+   20. EVENTOS
    ========================================================= */
 const viewEl = $('#view');
 let searchTimer;
@@ -2796,7 +2918,7 @@ window.addEventListener('resize', () => {
 window.addEventListener('hashchange', router);
 
 /* =========================================================
-   20. INICIO
+   21. INICIO
    ========================================================= */
 router();
 </script>
