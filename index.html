@@ -41,6 +41,8 @@ main{min-width:0}
 .top{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;gap:12px;position:sticky;top:0;z-index:30}
 .top .crumb{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .user{display:flex;align-items:center;gap:10px;font-size:13px;flex:none}
+.logout-btn{border:0;background:transparent;color:var(--green);padding:2px 0;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline}
+.logout-btn:hover{color:#185a3c}
 .avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:var(--green2);color:var(--green);font-weight:700}
 .content{padding:32px;max-width:1400px;margin:auto}
 #view:focus{outline:none}
@@ -296,7 +298,7 @@ label.field{display:grid;gap:5px;font-size:12px;color:var(--muted);font-weight:6
       <div class="user">
         <button class="icon-btn" id="assistant-toggle" aria-label="Mostrar u ocultar asistente" aria-controls="assistant" aria-expanded="true" title="Asistente">✦</button>
         <div class="avatar" aria-hidden="true">FB</div>
-        <div><b>fedorabueno@gmail.com</b><br><span class="muted">Superusuario</span></div>
+        <div><b>fedorabueno@gmail.com</b><br><span class="muted">Superusuario</span><br><button class="logout-btn" id="logout-btn" type="button">Salir</button></div>
       </div>
     </header>
     <div class="content">
@@ -2814,6 +2816,7 @@ const shellEl = document.getElementById('shell');
 const asstEl = document.getElementById('assistant');
 const fabEl = document.getElementById('fab-assistant');
 const assistantToggleBtn = document.getElementById('assistant-toggle');
+const logoutBtn = document.getElementById('logout-btn');
 
 function isMobile(){ return window.innerWidth <= 1050; }
 
@@ -2851,6 +2854,9 @@ if(menuToggle){
 
 if(assistantToggleBtn){
   assistantToggleBtn.addEventListener('click', () => setAssistantOpen(!isAssistantOpen()));
+}
+if(logoutBtn){
+  logoutBtn.addEventListener('click', () => window.history.back());
 }
 if(fabEl){
   fabEl.addEventListener('click', () => setAssistantOpen(!isAssistantOpen()));
