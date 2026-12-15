@@ -1,0 +1,2820 @@
+<!DOCTYPE html>
+<!-- saved from url=(0021)file:///D:/index.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BGIC | Resumen general</title>
+<style>
+:root{
+  --green:#1f6b4a;--green-900:#173f30;--green-700:#2b6048;
+  --green2:#eaf3ed;--ink:#20312a;--muted:#718078;--line:#e3eae5;
+  --bg:#f5f8f6;--white:#fff;
+  --ok-bg:#edf4ef;--ok-fg:#326b4d;
+  --warn-bg:#fff4df;--warn-fg:#93651b;
+  --info-bg:#eaf1fb;--info-fg:#2b5b9b;
+  --danger-bg:#fdecec;--danger-fg:#9b2c2c;
+  --gray-bg:#f0f2f1;--gray-fg:#69766e;
+  --shadow:0 10px 30px rgba(23,63,48,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;z-index:100;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Rejilla de 2 columnas: sidebar + main */
+.shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}
+
+.side{background:var(--green-900);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:24px}
+.brand{font-size:25px;font-weight:800;letter-spacing:.08em}
+.brand small{display:block;font-size:10px;letter-spacing:.12em;font-weight:500;color:#c9ddd1;margin-top:3px}
+.tag{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#c1d8ca}
+nav{display:grid;gap:6px}
+nav a{display:block;color:#d8e6dd;text-decoration:none;padding:10px 13px;border-radius:9px;font-size:13.5px;line-height:1.2}
+nav a:hover{background:var(--green-700);color:#fff}
+nav a.active{background:var(--green-700);color:#fff;font-weight:600}
+.side-foot{margin-top:auto;color:#c1d8ca;font-size:12px;border-top:1px solid #3b6955;padding-top:17px}
+main{min-width:0}
+.top{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;gap:12px;position:sticky;top:0;z-index:30}
+.top .crumb{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user{display:flex;align-items:center;gap:10px;font-size:13px;flex:none}
+.avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:var(--green2);color:var(--green);font-weight:700}
+.content{padding:32px;max-width:1400px;margin:auto}
+#view:focus{outline:none}
+.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:25px;flex-wrap:wrap}
+.eyebrow{color:var(--green);font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:28px;margin:5px 0 4px;letter-spacing:-.03em}
+h2{font-size:17px;margin:0 0 16px}
+h3{font-size:14px;margin:22px 0 8px}
+p.sub{margin:0;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:0;border-radius:8px;padding:10px 15px;background:var(--green);color:#fff;font-weight:650;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+.btn:hover{background:#185a3c}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.secondary{background:#fff;color:var(--green);border:1px solid #cbdacf}
+.btn.secondary:hover{background:var(--green2)}
+.btn.small{padding:6px 10px;font-size:12px}
+.btn.danger{background:#9b2c2c}
+.icon-btn{border:0;background:transparent;cursor:pointer;font-size:15px;color:var(--muted);padding:6px 8px;border-radius:6px}
+.icon-btn:hover{background:var(--gray-bg);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:24px}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:19px}
+.metric-label{color:var(--muted);font-size:12px}
+.metric{font-size:29px;font-weight:750;margin:8px 0 3px}
+.delta{font-size:11px;color:var(--green)}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.panel{min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--muted);font-size:11px;font-weight:650;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:13px 8px;border-bottom:1px solid #eef2ef;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--ink)}
+th .sort-ic{opacity:.45;margin-left:4px;font-size:9px}
+th.active .sort-ic{opacity:1}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:20px;padding:4px 8px;background:var(--ok-bg);color:var(--ok-fg);font-size:11px;font-weight:600;white-space:nowrap}
+.pill.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.pill.info{background:var(--info-bg);color:var(--info-fg)}
+.pill.gray{background:var(--gray-bg);color:var(--gray-fg)}
+.pill.danger{background:var(--danger-bg);color:var(--danger-fg)}
+.activity{display:grid;gap:14px}
+.activity-item{display:flex;gap:12px;align-items:flex-start}
+.dot{width:9px;height:9px;border-radius:50%;background:#6eaa84;margin-top:6px;flex:none}
+.activity-item strong{display:block;font-size:13px}
+.activity-item span{color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filter-pill{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 10px;font-size:11px;cursor:pointer;color:var(--muted);font-weight:600}
+.filter-pill:hover{border-color:#cbdacf;color:var(--ink)}
+.filter-pill.active{background:var(--green);color:#fff;border-color:var(--green)}
+.search{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 12px;min-width:240px;width:auto}
+input,select,textarea{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;width:100%}
+textarea{resize:vertical;min-height:96px}
+input[type=checkbox],input[type=radio]{width:auto}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+label.field{display:grid;gap:5px;font-size:12px;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.link{color:var(--green);font-weight:600;text-decoration:none}
+.link:hover{text-decoration:underline}
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.service{padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;transition:border-color .15s}
+.service:hover{border-color:#cbdacf}
+.service b{display:block;margin-bottom:5px}
+.service span{font-size:12px;color:var(--muted)}
+.service .svc-count{margin-top:8px;font-size:11px;color:var(--green);font-weight:600}
+.empty{padding:28px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #ccd8d0;border-radius:10px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chart{width:100%;height:auto;display:block}
+.chart-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.chart-wrap svg{flex:1 1 260px;min-width:200px}
+.file-info{font-size:12px;color:var(--muted);margin-top:6px}
+.social-accounts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:18px}
+.social-acct{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.social-acct .net{font-weight:650;font-size:13px}
+.social-acct .handle{font-size:11px;color:var(--muted)}
+.social-acct .followers{font-size:11px;color:var(--muted);margin-top:2px}
+.post-text{font-size:13px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.net-check{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer}
+.net-check input{margin:0}
+.net-check.checked{border-color:var(--green);background:var(--green2)}
+
+/* =========================================================
+   MODAL: capa superior aislada
+   ========================================================= */
+#modal-root{position:relative;z-index:9999;isolation:isolate}
+.modal-backdrop{
+  position:fixed;inset:0;
+  z-index:9999;
+  background:rgba(23,63,48,.5);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+}
+.modal{
+  position:relative;z-index:10000;
+  background:#fff;border-radius:14px;
+  max-width:880px;width:100%;max-height:90vh;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow);margin:auto;
+  visibility:visible;opacity:1;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);flex:none}
+.modal-head h2{margin:0;font-size:17px}
+.modal-body{padding:20px 22px;overflow:auto;flex:1}
+.modal-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;flex:none}
+
+#toasts{position:fixed;right:20px;bottom:20px;display:grid;gap:10px;z-index:10050}
+.toast{background:var(--green-900);color:#fff;padding:12px 16px;border-radius:10px;font-size:13px;box-shadow:var(--shadow);animation:tin .2s ease}
+.toast.error{background:#8a2b2b}
+@keyframes tin{from{opacity:0;transform:translateY(6px)}}
+.lines td{padding:6px 4px}
+.lines input{padding:7px 8px;font-size:13px}
+.totales{margin-top:16px;display:grid;gap:6px;max-width:320px;margin-left:auto;font-size:13px}
+.totales div{display:flex;justify-content:space-between;gap:20px}
+.totales .total{font-weight:800;font-size:15px;border-top:1px solid var(--line);padding-top:8px}
+.invoice{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px}
+.invoice-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.invoice-title{font-size:22px;font-weight:800;letter-spacing:.06em}
+.invoice-client{margin-bottom:18px}
+#overlay{position:fixed;inset:0;background:rgba(23,63,48,.4);display:none;z-index:44}
+#overlay.show{display:block}
+.menu-toggle{display:none}
+
+.kanban{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;align-items:flex-start}
+.kanban-col{background:#fbfdfb;border:1px solid var(--line);border-radius:12px;min-width:270px;flex:1;display:flex;flex-direction:column;max-height:calc(100vh - 220px)}
+.kanban-col.drag-over{border-color:var(--green);background:var(--green2)}
+.kanban-col-head{padding:13px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:13px;gap:8px}
+.kanban-col-head .count{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1px 8px;font-size:11px;color:var(--muted)}
+.kanban-col-body{padding:10px;overflow-y:auto;flex:1;display:grid;gap:10px;align-content:start;min-height:60px}
+.kanban-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px;cursor:grab;font-size:13px}
+.kanban-card:active{cursor:grabbing}
+.kanban-card .card-title{font-weight:650;margin-bottom:4px;line-height:1.3}
+.kanban-card .card-meta{color:var(--muted);font-size:11px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.kanban-card .card-ref{font-family:ui-monospace,Menlo,monospace;font-size:10.5px}
+.kanban-card .card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+
+.calendar{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.cal-toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.cal-toolbar h2{margin:0;flex:1;text-align:center;font-size:16px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-dow{text-align:center;font-size:11px;color:var(--muted);font-weight:600;padding:4px}
+.cal-cell{border:1px solid var(--line);border-radius:8px;min-height:96px;padding:6px;font-size:12px;overflow:hidden}
+.cal-cell.other{background:#fafbfa;color:#b0b8b3}
+.cal-cell.today{border-color:var(--green);background:var(--green2)}
+.cal-cell .day{font-weight:650;margin-bottom:4px;font-size:12px}
+.cal-event{display:block;border-radius:4px;padding:2px 4px;font-size:10px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.cal-event.factura{background:#eaf1fb;color:#2b5b9b}
+.cal-event.propuesta{background:#fff4df;color:#93651b}
+.cal-event.solicitud{background:#edf4ef;color:#326b4d}
+.cal-event.remision{background:#f3ecfa;color:#6a3f9b}
+.cal-event.post{background:#e8f5f0;color:#1f6b4a}
+.cal-event.pago{background:#fef3c7;color:#7c5a10}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.tab{border:0;background:transparent;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--green);border-bottom-color:var(--green)}
+.integration{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px;background:#fff;flex-wrap:wrap}
+.integration .name{font-weight:650;font-size:14px}
+.integration .desc{font-size:12px;color:var(--muted);margin-top:2px}
+.integration .meta{font-size:11px;color:var(--muted);margin-top:4px}
+.switch{position:relative;display:inline-block;width:40px;height:22px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background:#d3ddd7;border-radius:22px;transition:.2s}
+.slider:before{position:absolute;content:"";height:16px;width:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:var(--green)}
+.switch input:checked + .slider:before{transform:translateX(18px)}
+.rule{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0}
+
+@media(max-width:1050px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;bottom:0;width:245px;transform:translateX(-100%);transition:transform .25s ease;z-index:46;overflow:auto;padding:22px 16px}
+  .side.open{transform:none}
+  .menu-toggle{display:inline-flex}
+  .side-foot{display:none}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:1fr}
+  .top{padding:0 18px}
+  .content{padding:22px 16px}
+}
+@media(max-width:560px){
+  .cards{grid-template-columns:1fr 1fr}
+  .heading{display:block}
+  .heading .btn,.heading .actions{margin-top:14px}
+  .service-grid{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  table{min-width:640px}
+  .table-wrap{overflow:auto}
+  .modal-body{padding:16px}
+  .cal-cell{min-height:70px}
+}
+@media print{
+  .side,.top,.no-print,#toasts,.modal-backdrop,#overlay{display:none !important}
+  .shell{display:block}
+  .content{padding:0;max-width:none}
+  body{background:#fff}
+  .invoice{border:0;padding:0}
+  .panel{border:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="file:///D:/index.html#view">Saltar al contenido</a>
+<div class="shell" id="shell">
+  <aside class="side" id="side" aria-label="Menú lateral">
+    <div class="brand">BGIC<small>INGENIERÍA · GESTIÓN · CONSULTORÍA</small></div>
+    <div class="tag">Administración</div>
+    <nav id="nav" aria-label="Navegación principal">
+      <a href="file:///D:/index.html#/dashboard" data-view="dashboard" class="active" aria-current="page"><span aria-hidden="true">▦</span> Resumen general</a>
+      <a href="file:///D:/index.html#/solicitudes" data-view="solicitudes"><span aria-hidden="true">▤</span> Solicitudes</a>
+      <a href="file:///D:/index.html#/clientes" data-view="clientes"><span aria-hidden="true">♙</span> Clientes</a>
+      <a href="file:///D:/index.html#/propuestas" data-view="propuestas"><span aria-hidden="true">▧</span> Propuestas</a>
+      <a href="file:///D:/index.html#/facturacion" data-view="facturacion"><span aria-hidden="true">$</span> Facturación</a>
+      <a href="file:///D:/index.html#/pagos" data-view="pagos"><span aria-hidden="true">◉</span> Pagos / Tienda</a>
+      <a href="file:///D:/index.html#/documentos" data-view="documentos"><span aria-hidden="true">▥</span> Documentos</a>
+      <a href="file:///D:/index.html#/kanban" data-view="kanban"><span aria-hidden="true">▦</span> Kanban</a>
+      <a href="file:///D:/index.html#/calendario" data-view="calendario"><span aria-hidden="true">▣</span> Calendario</a>
+      <a href="file:///D:/index.html#/redes" data-view="redes"><span aria-hidden="true">◈</span> Redes Sociales</a>
+      <a href="file:///D:/index.html#/servicios" data-view="servicios"><span aria-hidden="true">⌂</span> Servicios</a>
+      <a href="file:///D:/index.html#/configuracion" data-view="configuracion"><span aria-hidden="true">⚙</span> Configuración</a>
+    </nav>
+    <div class="side-foot" id="side-foot">BG Ingenieros Consultores, S.R.L.<br>Panel interno</div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div style="display:flex;align-items:center;gap:12px;min-width:0">
+        <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-controls="side">☰</button>
+        <div class="crumb">BGIC <span style="color:#aab7af">/</span> <b id="crumb">Resumen general</b></div>
+      </div>
+      <div class="user">
+        <div class="avatar" aria-hidden="true">FB</div>
+        <div><b>fedorabueno@gmail.com</b><br><span class="muted">Superusuario</span></div>
+      </div>
+    </header>
+    <div class="content">
+      <div id="view" tabindex="-1">
+    <div class="heading">
+      <div>
+        <div class="eyebrow">Centro de control</div>
+        <h1>Resumen general</h1>
+        <p class="sub">Seguimiento comercial y operativo de BGIC.</p>
+      </div>
+      <button class="btn" data-action="new-solicitud">＋ Nueva solicitud</button>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="metric-label">Solicitudes recibidas</div><div class="metric">6</div><div class="delta">2 pendientes de clasificación</div></div>
+      <div class="card"><div class="metric-label">Clientes registrados</div><div class="metric">04</div><div class="delta">Cartera activa</div></div>
+      <div class="card"><div class="metric-label">Por cobrar (USD)</div><div class="metric" style="font-size:22px">US$12,700.00</div><div class="delta">1 factura vencida</div></div>
+      <div class="card"><div class="metric-label">Pagos recibidos (USD)</div><div class="metric" style="font-size:22px">US$18,200.00</div><div class="delta">3 pagos · 3 posts programados</div></div>
+    </div>
+    <div class="grid2" style="margin-bottom:24px">
+      <div class="panel">
+        <div class="panel-head"><h2>Facturación mensual (USD)</h2><span class="pill gray">2026</span></div>
+        <svg viewBox="0 0 420 240" class="chart" role="img" aria-label="Gráfico de barras"><line x1="56" y1="204" x2="410" y2="204" stroke="#eef2ef" stroke-width="1"></line>
+               <text x="50" y="207" text-anchor="end" font-size="9" fill="#718078">$0</text><line x1="56" y1="158" x2="410" y2="158" stroke="#eef2ef" stroke-width="1"></line>
+               <text x="50" y="161" text-anchor="end" font-size="9" fill="#718078">$3k</text><line x1="56" y1="112" x2="410" y2="112" stroke="#eef2ef" stroke-width="1"></line>
+               <text x="50" y="115" text-anchor="end" font-size="9" fill="#718078">$6k</text><line x1="56" y1="66" x2="410" y2="66" stroke="#eef2ef" stroke-width="1"></line>
+               <text x="50" y="69" text-anchor="end" font-size="9" fill="#718078">$8k</text><line x1="56" y1="20" x2="410" y2="20" stroke="#eef2ef" stroke-width="1"></line>
+               <text x="50" y="23" text-anchor="end" font-size="9" fill="#718078">$11k</text><rect x="69.275" y="118.57142857142857" width="32.45" height="85.42857142857143" rx="4" fill="#1f6b4a"></rect>
+            <text x="85.5" y="228" text-anchor="middle" font-size="10" fill="#718078">Jul</text><rect x="128.275" y="92.28571428571429" width="32.45" height="111.71428571428571" rx="4" fill="#1f6b4a"></rect>
+            <text x="144.5" y="228" text-anchor="middle" font-size="10" fill="#718078">Ago</text><rect x="187.275" y="82.42857142857143" width="32.45" height="121.57142857142857" rx="4" fill="#1f6b4a"></rect>
+            <text x="203.5" y="228" text-anchor="middle" font-size="10" fill="#718078">Sep</text><rect x="246.275" y="54.5" width="32.45" height="149.5" rx="4" fill="#1f6b4a"></rect>
+            <text x="262.5" y="228" text-anchor="middle" font-size="10" fill="#718078">Oct</text><rect x="305.275" y="31.5" width="32.45" height="172.5" rx="4" fill="#1f6b4a"></rect>
+            <text x="321.5" y="228" text-anchor="middle" font-size="10" fill="#718078">Nov</text><rect x="364.275" y="20" width="32.45" height="184" rx="4" fill="#1f6b4a"></rect>
+            <text x="380.5" y="228" text-anchor="middle" font-size="10" fill="#718078">Dic</text></svg>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Distribución de facturas</h2><span class="pill gray">Estados</span></div>
+        <div class="chart-wrap">
+    <svg viewBox="0 0 200 200" style="flex:0 0 180px;height:180px" role="img" aria-label="Gráfico circular">
+      <circle cx="100" cy="100" r="70" fill="none" stroke="#eef2ef" stroke-width="26"></circle>
+      <circle cx="100" cy="100" r="70" fill="none" stroke="#2b5b9b" stroke-width="26" stroke-dasharray="146.60765716752366 293.21531433504737" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle><circle cx="100" cy="100" r="70" fill="none" stroke="#9b2c2c" stroke-width="26" stroke-dasharray="146.60765716752366 293.21531433504737" stroke-dashoffset="-146.60765716752366" transform="rotate(-90 100 100)"></circle><circle cx="100" cy="100" r="70" fill="none" stroke="#69766e" stroke-width="26" stroke-dasharray="146.60765716752366 293.21531433504737" stroke-dashoffset="-293.2153143350473" transform="rotate(-90 100 100)"></circle>
+      <text x="100" y="105" text-anchor="middle" font-size="22" font-weight="700" fill="#20312a">3</text>
+      <text x="100" y="123" text-anchor="middle" font-size="10" fill="#718078">Total</text>
+    </svg>
+    <div style="display:grid;gap:6px">
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px">
+      <span style="width:10px;height:10px;border-radius:2px;background:#2b5b9b"></span>
+      <span>Emitidas <b>(1)</b></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px">
+      <span style="width:10px;height:10px;border-radius:2px;background:#9b2c2c"></span>
+      <span>Vencidas <b>(1)</b></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px">
+      <span style="width:10px;height:10px;border-radius:2px;background:#1f6b4a"></span>
+      <span>Pagadas <b>(0)</b></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px">
+      <span style="width:10px;height:10px;border-radius:2px;background:#69766e"></span>
+      <span>Borradores <b>(1)</b></span>
+    </div></div>
+  </div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="panel-head"><h2>Solicitudes recientes</h2><a class="btn secondary small" href="file:///D:/index.html#/solicitudes">Ver todas</a></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Referencia</th><th>Organización</th><th>Línea</th><th>Estado</th></tr></thead>
+          <tbody>
+    <tr><td>BG-2026-012</td><td>Institución Educativa Norte</td><td>Ingeniería civil y diseño técnico</td><td><span class="pill warn">Por revisar</span></td></tr>
+    <tr><td>BG-2026-011</td><td>Grupo Empresarial Delta</td><td>Consultoría ISO</td><td><span class="pill info">En evaluación</span></td></tr>
+    <tr><td>BG-2026-010</td><td>Centro Logístico Caribe</td><td>Prevención de Riesgos Laborales</td><td><span class="pill gray">Respondida</span></td></tr>
+    <tr><td>BG-2026-009</td><td>Desarrollos del Este</td><td>Gestión y dirección de proyectos</td><td><span class="pill info">En evaluación</span></td></tr></tbody>
+        </table></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Actividad reciente</h2><span class="pill">En vivo</span></div>
+        <div class="activity">
+          <div class="activity-item"><i class="dot"></i><div><strong>Nueva solicitud recibida</strong><span>Ingeniería civil · hace 2 horas</span></div></div>
+          <div class="activity-item"><i class="dot"></i><div><strong>Documento subido desde Google Drive</strong><span>Propuesta ISO 9001 · hace 2 días</span></div></div>
+          <div class="activity-item"><i class="dot"></i><div><strong>Pago recibido por PayPal</strong><span>PAY-001 · hace 5 días</span></div></div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </main>
+</div>
+
+<div id="overlay"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- #modal-root SIEMPRE fuera de .shell y al final del body -->
+<div id="modal-root"></div>
+
+<script>
+/* =========================================================
+   1. UTILIDADES
+   ========================================================= */
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => (
+  {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]
+));
+const norm = s => String(s ?? '')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const round2 = n => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+const DEMO_TODAY = '2026-12-15';
+
+const fmtMoney = n => new Intl.NumberFormat('es-DO', {
+  style:'currency', currency:'USD', minimumFractionDigits:2, maximumFractionDigits:2
+}).format(Number(n) || 0);
+
+const fmtDate = iso => {
+  if(!iso) return '—';
+  const [y,m,d] = String(iso).split('-');
+  return d ? `${d}/${m}/${y}` : String(iso);
+};
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+function addDays(iso, n){
+  const [y,m,d] = iso.split('-').map(Number);
+  const dt = new Date(y, m - 1, d + n);
+  return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+}
+function isoOf(y,m,d){
+  return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+
+/* =========================================================
+   2. DATOS
+   ========================================================= */
+const DB = {
+  company: {
+    nombre:'BG Ingenieros Consultores, S.R.L.',
+    rnc:'1-31-00000-0',
+    direccion:'Santo Domingo, R.D.',
+    telefono:'+1 (809) 555-0100',
+    correo:'info@bgic.do',
+    web:'www.bgic.do',
+    moneda:'USD',
+    paypalAccount:'fedorabueno@gmail.com'
+  },
+  clientes: [
+    {id:'BG-CLI-008', nombre:'Institución Educativa Norte', contacto:'Dirección administrativa', correo:'contacto@ienorte.edu.do', rnc:'1-01-12345-6', relacion:'Prospecto', idioma:'Español'},
+    {id:'BG-CLI-007', nombre:'Grupo Empresarial Delta', contacto:'Gerencia de operaciones', correo:'operaciones@grupo-delta.do', rnc:'1-02-23456-7', relacion:'Activo', idioma:'Español'},
+    {id:'BG-CLI-006', nombre:'Centro Logístico Caribe', contacto:'Coordinación SST', correo:'sst@cl-caribe.do', rnc:'1-03-34567-8', relacion:'Activo', idioma:'English'},
+    {id:'BG-CLI-005', nombre:'Desarrollos del Este', contacto:'Gerencia de proyectos', correo:'proyectos@desarrollos-este.do', rnc:'1-04-45678-9', relacion:'Activo', idioma:'Español'}
+  ],
+  solicitudes: [
+    {ref:'BG-2026-012', fecha:'2026-12-14', org:'Institución Educativa Norte', linea:'Ingeniería civil y diseño técnico', prioridad:'Alta', estado:'Por revisar'},
+    {ref:'BG-2026-011', fecha:'2026-12-13', org:'Grupo Empresarial Delta', linea:'Consultoría ISO', prioridad:'Media', estado:'En evaluación'},
+    {ref:'BG-2026-010', fecha:'2026-12-12', org:'Centro Logístico Caribe', linea:'Prevención de Riesgos Laborales', prioridad:'Media', estado:'Respondida'},
+    {ref:'BG-2026-009', fecha:'2026-12-10', org:'Desarrollos del Este', linea:'Gestión y dirección de proyectos', prioridad:'Baja', estado:'En evaluación'},
+    {ref:'BG-2026-008', fecha:'2026-12-09', org:'Institución Educativa Norte', linea:'Sistemas Integrados de Gestión', prioridad:'Media', estado:'Por revisar'},
+    {ref:'BG-2026-007', fecha:'2026-12-05', org:'Grupo Empresarial Delta', linea:'Auditorías técnicas y de gestión', prioridad:'Alta', estado:'En evaluación'}
+  ],
+  propuestas: [
+    {ref:'PROP-026', clienteId:'BG-CLI-007', servicio:'Diagnóstico ISO 9001', fecha:'2026-12-14', estado:'En preparación', facturada:false,
+      lineas:[{desc:'Diagnóstico ISO 9001', cant:1, precio:8500, itbis:true}]},
+    {ref:'PROP-025', clienteId:'BG-CLI-006', servicio:'Evaluación de riesgos laborales', fecha:'2026-12-12', estado:'Enviada', facturada:false,
+      lineas:[{desc:'Evaluación de riesgos laborales', cant:1, precio:6500, itbis:true}]},
+    {ref:'PROP-024', clienteId:'BG-CLI-005', servicio:'Control de proyecto', fecha:'2026-12-09', estado:'En revisión', facturada:true,
+      lineas:[{desc:'Control de proyecto', cant:1, precio:4000, itbis:true}]}
+  ],
+  facturas: [
+    {id:'F-2026-001', ncf:'B0100000001', clienteId:'BG-CLI-007', propuestaId:'PROP-026', fecha:'2026-11-20', vencimiento:'2026-12-05', estado:'emitida',
+      lineas:[{desc:'Diagnóstico ISO 9001', cant:1, precio:8500, itbis:true}],
+      pagos:[{fecha:'2026-11-28', monto:5000, metodo:'Transferencia'}]},
+    {id:'F-2026-002', ncf:'B0100000002', clienteId:'BG-CLI-006', propuestaId:'PROP-025', fecha:'2026-12-01', vencimiento:'2026-12-31', estado:'emitida',
+      lineas:[{desc:'Evaluación de riesgos laborales', cant:1, precio:6500, itbis:true}],
+      pagos:[]},
+    {id:'F-2026-003', ncf:'', clienteId:'BG-CLI-005', propuestaId:'PROP-024', fecha:'2026-12-10', vencimiento:'2027-01-09', estado:'borrador',
+      lineas:[{desc:'Control de proyecto', cant:1, precio:4000, itbis:true}],
+      pagos:[]}
+  ],
+  pagos: [
+    {id:'PAY-001', fecha:'2026-12-10', cliente:'Grupo Empresarial Delta', concepto:'Diagnóstico ISO 9001', monto:8500, estado:'completado', reciboUrl:'#'},
+    {id:'PAY-002', fecha:'2026-12-12', cliente:'Centro Logístico Caribe', concepto:'Evaluación de riesgos laborales', monto:6500, estado:'completado', reciboUrl:'#'},
+    {id:'PAY-003', fecha:'2026-12-15', cliente:'Institución Educativa Norte', concepto:'Estudio de suelos', monto:3200, estado:'pendiente', reciboUrl:'#'}
+  ],
+  documentos: [
+    {id:'DOC-001', nombre:'Propuesta ISO 9001', tipo:'Propuesta', clienteId:'BG-CLI-007', formato:'PDF', estado:'Aprobado', fecha:'2026-12-14', origen:'Google Drive'},
+    {id:'DOC-002', nombre:'Matriz de riesgos', tipo:'Entregable', clienteId:'BG-CLI-006', formato:'XLSX', estado:'En revisión', fecha:'2026-12-12', origen:'Local'},
+    {id:'DOC-003', nombre:'Planos estructurales', tipo:'Plano', clienteId:'BG-CLI-008', formato:'DWG', estado:'Pendiente', fecha:'2026-12-10', origen:'Google Drive'},
+    {id:'DOC-004', nombre:'Contrato de servicios', tipo:'Contrato', clienteId:'BG-CLI-005', formato:'PDF', estado:'Aprobado', fecha:'2026-12-09', origen:'Local'},
+    {id:'DOC-005', nombre:'Memoria técnica', tipo:'Entregable', clienteId:'BG-CLI-008', formato:'DOCX', estado:'En revisión', fecha:'2026-12-08', origen:'Google Drive'}
+  ],
+  servicios: [
+    {n:'01', t:'Ingeniería civil y diseño técnico', d:'Estudios, diseño, inspección, evaluación y supervisión técnica.'},
+    {n:'02', t:'Sistemas Integrados de Gestión', d:'Diseño, integración, normalización y mejora de sistemas.'},
+    {n:'03', t:'Consultoría ISO', d:'ISO 9001, 14001, 45001, 27001, 56001, 31000 y 42001.'},
+    {n:'04', t:'Prevención de Riesgos Laborales', d:'Evaluación, planificación preventiva y seguridad en el trabajo.'},
+    {n:'05', t:'Auditorías técnicas y de gestión', d:'Auditorías de sistemas, cumplimiento, proyectos e instalaciones.'},
+    {n:'06', t:'Gestión y dirección de proyectos', d:'Planificación, programación, costos, seguimiento y cierre.'},
+    {n:'07', t:'Consultoría empresarial', d:'Diagnóstico, estrategia, procesos y desarrollo organizacional.'},
+    {n:'08', t:'Programa Estándar BGIC', d:'Programas de evaluación y estándares propios en desarrollo.'}
+  ],
+  serviciosDocs: {
+    '01': [
+      {nombre:'Plantilla de estudio de suelos', estado:'Listo con IA', modelo:'GPT-4o', formato:'DOCX', fecha:'2026-12-10'},
+      {nombre:'Memoria de cálculo estructural', estado:'Listo con IA', modelo:'Claude 3.5 Sonnet', formato:'PDF', fecha:'2026-12-08'},
+      {nombre:'Checklist de inspección de obra', estado:'Generando', modelo:'GPT-4o', formato:'XLSX', fecha:'2026-12-15'}
+    ],
+    '02': [
+      {nombre:'Manual integrado SIG', estado:'Listo con IA', modelo:'Claude 3.5 Sonnet', formato:'DOCX', fecha:'2026-12-11'},
+      {nombre:'Matriz de correlación de normas', estado:'Listo con IA', modelo:'GPT-4o', formato:'XLSX', fecha:'2026-12-09'}
+    ],
+    '03': [
+      {nombre:'Diagnóstico inicial ISO 9001', estado:'Listo con IA', modelo:'Claude 3.5 Sonnet', formato:'PDF', fecha:'2026-12-14'},
+      {nombre:'Mapa de procesos', estado:'Listo con IA', modelo:'GPT-4o', formato:'DOCX', fecha:'2026-12-12'},
+      {nombre:'Plan de auditoría interna', estado:'Generando', modelo:'GPT-4o', formato:'XLSX', fecha:'2026-12-15'},
+      {nombre:'Política integrada de calidad', estado:'Listo con IA', modelo:'Claude 3.5 Sonnet', formato:'DOCX', fecha:'2026-12-07'}
+    ],
+    '04': [
+      {nombre:'Matriz de identificación de peligros', estado:'Listo con IA', modelo:'GPT-4o (modo datos)', formato:'XLSX', fecha:'2026-12-13'},
+      {nombre:'Plan de prevención de riesgos', estado:'Listo con IA', modelo:'Claude 3.5 Sonnet', formato:'DOCX', fecha:'2026-12-10'},
+      {nombre:'Ficha de EPP por puesto', estado:'Listo con IA', modelo:'GPT-4o', formato:'PDF', fecha:'2026-12-06'}
+    ],
+    '05': [
+      {nombre:'Programa de auditoría anual', estado:'Listo con IA', modelo:'Claude 3.5 Sonnet', formato:'DOCX', fecha:'2026-12-08'},
+      {nombre:'Lista de verificación ISO 9001', estado:'Listo con IA', modelo:'GPT-4o', formato:'XLSX', fecha:'2026-12-05'}
+    ],
+    '06': [
+      {nombre:'Acta de constitución del proyecto', estado:'Listo con IA', modelo:'Claude 3.5 Sonnet', formato:'DOCX', fecha:'2026-12-12'},
+      {nombre:'Cronograma y EDT', estado:'Listo con IA', modelo:'GPT-4o', formato:'XLSX', fecha:'2026-12-09'},
+      {nombre:'Informe de cierre', estado:'Pendiente', modelo:'—', formato:'DOCX', fecha:'—'}
+    ],
+    '07': [
+      {nombre:'Diagnóstico organizacional', estado:'Listo con IA', modelo:'Claude 3.5 Sonnet', formato:'PDF', fecha:'2026-12-11'},
+      {nombre:'Plan estratégico 2027', estado:'Generando', modelo:'GPT-4o', formato:'DOCX', fecha:'2026-12-15'}
+    ],
+    '08': [
+      {nombre:'Estándar BGIC — evaluación de madurez', estado:'Listo con IA', modelo:'Claude 3.5 Sonnet', formato:'PDF', fecha:'2026-12-03'},
+      {nombre:'Guía de implementación', estado:'Listo con IA', modelo:'GPT-4o', formato:'DOCX', fecha:'2026-12-01'}
+    ]
+  },
+  remisiones: [],
+  mensual: [
+    {label:'Jul', value: 5200}, {label:'Ago', value: 6800},
+    {label:'Sep', value: 7400}, {label:'Oct', value: 9100},
+    {label:'Nov', value: 10500}, {label:'Dic', value: 11200}
+  ],
+  integraciones: [
+    {id:'gcal', nombre:'Google Calendar', desc:'Sincroniza vencimientos y eventos con Google Calendar.', estado:'conectado', apiKey:'••••••', workspace:'bgic@group.calendar.google.com', ultimaSync:'2026-12-15 09:30', intervalo:'15 min', webhook:''},
+    {id:'gdrive', nombre:'Google Drive', desc:'Fuente de propuestas, entregables y documentos.', estado:'conectado', apiKey:'••••••', workspace:'BGIC/Documentos', ultimaSync:'2026-12-15 08:10', intervalo:'1 hora', webhook:''},
+    {id:'obsidian', nombre:'Obsidian', desc:'Vault de notas y alcances.', estado:'desconectado', apiKey:'', workspace:'', ultimaSync:'', intervalo:'Manual', webhook:''},
+    {id:'openai', nombre:'OpenAI', desc:'Generación documental (GPT-4o).', estado:'conectado', apiKey:'sk-••••••', workspace:'org-bgic', ultimaSync:'2026-12-15 09:00', intervalo:'Manual', webhook:''},
+    {id:'anthropic', nombre:'Anthropic', desc:'Generación documental (Claude).', estado:'conectado', apiKey:'sk-ant-••••••', workspace:'workspace-bgic', ultimaSync:'2026-12-15 09:00', intervalo:'Manual', webhook:''},
+    {id:'paypal', nombre:'PayPal', desc:'Cobros de la tienda BGIC (fedorabueno@gmail.com).', estado:'conectado', apiKey:'••••••', workspace:'fedorabueno@gmail.com', ultimaSync:'2026-12-15 10:00', intervalo:'Webhook', webhook:'/api/paypal/webhook'}
+  ],
+  kanban: [
+    {id:'K-001', titulo:'Institución Educativa Norte — Ingeniería civil', clienteId:'BG-CLI-008', tipo:'Solicitud', ref:'BG-2026-012', estado:'por_revisar', prioridad:'Alta', fecha:'2026-12-14'},
+    {id:'K-002', titulo:'Grupo Empresarial Delta — Consultoría ISO', clienteId:'BG-CLI-007', tipo:'Solicitud', ref:'BG-2026-011', estado:'en_evaluacion', prioridad:'Media', fecha:'2026-12-13'},
+    {id:'K-003', titulo:'Diagnóstico ISO 9001', clienteId:'BG-CLI-007', tipo:'Propuesta', ref:'PROP-026', estado:'en_preparacion', prioridad:'Alta', fecha:'2026-12-14'},
+    {id:'K-004', titulo:'Evaluación de riesgos laborales', clienteId:'BG-CLI-006', tipo:'Propuesta', ref:'PROP-025', estado:'enviada', prioridad:'Media', fecha:'2026-12-12'},
+    {id:'K-005', titulo:'Control de proyecto', clienteId:'BG-CLI-005', tipo:'Propuesta', ref:'PROP-024', estado:'cierre', prioridad:'Baja', fecha:'2026-12-09'},
+    {id:'K-006', titulo:'Centro Logístico Caribe — PRL', clienteId:'BG-CLI-006', tipo:'Solicitud', ref:'BG-2026-010', estado:'enviada', prioridad:'Media', fecha:'2026-12-12'},
+    {id:'K-007', titulo:'Desarrollos del Este — Gestión de proyectos', clienteId:'BG-CLI-005', tipo:'Solicitud', ref:'BG-2026-009', estado:'en_evaluacion', prioridad:'Baja', fecha:'2026-12-10'}
+  ],
+  socialAccounts: [
+    {id:'linkedin', red:'LinkedIn', handle:'BGIC', seguidores:1240, estado:'conectado'},
+    {id:'instagram', red:'Instagram', handle:'@bgic', seguidores:890, estado:'conectado'},
+    {id:'x', red:'X (Twitter)', handle:'@bgic_rd', seguidores:456, estado:'conectado'},
+    {id:'facebook', red:'Facebook', handle:'BGIC', seguidores:0, estado:'desconectado'}
+  ],
+  socialPosts: [
+    {id:'POST-001', texto:'Nuevo proyecto: diagnóstico ISO 9001 para Grupo Empresarial Delta. ¡Gracias por la confianza!', redes:['linkedin','instagram'], fecha:'2026-12-14', hora:'09:00', estado:'publicado'},
+    {id:'POST-002', texto:'¿Sabías que la norma ISO 45001 exige evaluación de riesgos documentada? Te contamos cómo lo hacemos en BGIC.', redes:['linkedin','x'], fecha:'2026-12-18', hora:'10:00', estado:'programado'},
+    {id:'POST-003', texto:'Casos de éxito: control de proyecto en Desarrollos del Este. Cerramos con éxito.', redes:['linkedin','instagram','x'], fecha:'2026-12-20', hora:'09:30', estado:'programado'},
+    {id:'POST-004', texto:'Recordatorio: la matriz de riesgos debe actualizarse al menos una vez al año.', redes:['linkedin'], fecha:'2026-12-22', hora:'08:00', estado:'programado'},
+    {id:'POST-005', texto:'Borrador: lanzamiento del Programa Estándar BGIC 2027.', redes:['linkedin','instagram'], fecha:'', hora:'', estado:'borrador'}
+  ]
+};
+
+const KANBAN_COLS = [
+  {key:'por_revisar', label:'Por revisar'},
+  {key:'en_evaluacion', label:'En evaluación'},
+  {key:'en_preparacion', label:'En preparación'},
+  {key:'enviada', label:'Enviada'},
+  {key:'cierre', label:'Cierre'}
+];
+
+const DRIVE_FILES = [
+  {id:'drv-1', nombre:'Propuesta ISO 9001 - v3', formato:'PDF', size:'420 KB'},
+  {id:'drv-2', nombre:'Planos estructurales nivel 1', formato:'DWG', size:'2.1 MB'},
+  {id:'drv-3', nombre:'Matriz de riesgos SST', formato:'XLSX', size:'180 KB'},
+  {id:'drv-4', nombre:'Contrato marco 2026', formato:'PDF', size:'310 KB'},
+  {id:'drv-5', nombre:'Memoria técnica - Delta', formato:'DOCX', size:'640 KB'}
+];
+
+/* =========================================================
+   3. LÓGICA
+   ========================================================= */
+const clienteById = id => DB.clientes.find(c => c.id === id) || {nombre:'—', contacto:'', correo:'', rnc:'', idioma:'Español', id:''};
+
+function calcLineas(lineas){
+  let sub = 0, itb = 0;
+  (lineas || []).forEach(l => {
+    const base = (Number(l.cant) || 0) * (Number(l.precio) || 0);
+    sub += base;
+    if(l.itbis) itb += base * 0.18;
+  });
+  sub = round2(sub); itb = round2(itb);
+  return {sub, itb, total: round2(sub + itb)};
+}
+function calcFactura(f){
+  const l = calcLineas(f.lineas);
+  const pagado = round2((f.pagos || []).reduce((s,p) => s + (Number(p.monto) || 0), 0));
+  return {...l, pagado, saldo: round2(l.total - pagado)};
+}
+function estadoFactura(f){
+  if(f.estado === 'anulada') return 'anulada';
+  if(f.estado === 'borrador') return 'borrador';
+  const c = calcFactura(f);
+  if(c.saldo <= 0.009) return 'pagada';
+  if(f.vencimiento < DEMO_TODAY) return 'vencida';
+  return 'emitida';
+}
+function nextFacturaId(){
+  const nums = DB.facturas.map(f => Number(String(f.id).split('-')[2]) || 0);
+  return `F-2026-${String(Math.max(0, ...nums) + 1).padStart(3,'0')}`;
+}
+function nextNCF(){
+  const max = DB.facturas.reduce((m,f) => Math.max(m, f.ncf ? Number(f.ncf.slice(3)) || 0 : 0), 0);
+  return 'B01' + String(max + 1).padStart(8,'0');
+}
+function nextClientId(){
+  const nums = DB.clientes.map(c => Number(String(c.id).split('-')[2]) || 0);
+  return `BG-CLI-${String(Math.max(0, ...nums) + 1).padStart(3,'0')}`;
+}
+function nextSolicitudRef(){
+  const nums = DB.solicitudes.map(s => Number(String(s.ref).split('-')[2]) || 0);
+  return `BG-2026-${String(Math.max(0, ...nums) + 1).padStart(3,'0')}`;
+}
+function nextPropuestaRef(){
+  const nums = DB.propuestas.map(p => Number(String(p.ref).split('-')[1]) || 0);
+  return `PROP-${String(Math.max(0, ...nums) + 1).padStart(3,'0')}`;
+}
+function nextDocId(){
+  const nums = DB.documentos.map(d => Number(String(d.id).split('-')[1]) || 0);
+  return `DOC-${String(Math.max(0, ...nums) + 1).padStart(3,'0')}`;
+}
+function nextPostId(){
+  const nums = DB.socialPosts.map(p => Number(String(p.id).split('-')[1]) || 0);
+  return `POST-${String(Math.max(0, ...nums) + 1).padStart(3,'0')}`;
+}
+
+function solicitudesDeCliente(c){
+  return DB.solicitudes.filter(s => norm(s.org) === norm(c.nombre));
+}
+function docsForClient(c){
+  const sols = solicitudesDeCliente(c);
+  const lines = sols.map(s => s.linea).join(' ').toLowerCase();
+  const docs = [
+    {name:'RNC / Cédula', ok: !!c.rnc, fmt:'PDF'},
+    {name:'Contrato de servicios', ok: c.relacion === 'Activo', fmt:'PDF'},
+    {name:'Ficha técnica del servicio', ok: sols.length > 0, fmt:'DOCX'}
+  ];
+  if(lines.includes('civil') || lines.includes('proyecto')) docs.push({name:'Planos y memoria técnica', ok:false, fmt:'DWG/PDF'});
+  if(lines.includes('prevenci') || lines.includes('sst') || lines.includes('riesgo')) docs.push({name:'Política SST y matriz de riesgos', ok:false, fmt:'XLSX/PDF'});
+  if(lines.includes('iso')) docs.push({name:'Alcance del SGC y documentación existente', ok:false, fmt:'PDF'});
+  return docs;
+}
+function propuestasDisponibles(c){
+  const internal = DB.propuestas.filter(p => p.clienteId === c.id).map(p => ({
+    source:'Base BGIC', ref:p.ref, title:p.servicio, format:'PDF', ready:true, tipo:'propuesta'
+  }));
+  const ext = [
+    {source:'Google Drive', ref:'DRV-'+c.id.slice(-3), title:'Propuesta económica · '+c.nombre, format:'PDF', ready: c.relacion === 'Activo', tipo:'propuesta'},
+    {source:'Obsidian', ref:'OBS-'+c.id.slice(-3), title:'Alcance y entregables · '+c.nombre, format:'MD/PDF', ready:true, tipo:'documento'}
+  ];
+  return [...internal, ...ext];
+}
+function pickModel(format, tipo){
+  const f = String(format || '').toUpperCase();
+  if(f.includes('DWG')) return {model:'CAD-Vision Pro', reason:'Planos técnicos en DWG requieren visión espacial y edición CAD.'};
+  if(f.includes('XLSX')) return {model:'GPT-4o (modo datos)', reason:'Matrices y tablas: análisis tabular y fórmulas.'};
+  if(f.includes('DOCX') || f.includes('MD')) return {model:'Claude 3.5 Sonnet', reason:'Redacción y estructura documental extensa.'};
+  if(tipo === 'propuesta') return {model:'Claude 3.5 Sonnet', reason:'Propuesta comercial: redacción persuasiva y consistente.'};
+  return {model:'GPT-4o', reason:'Generación documental general en PDF.'};
+}
+
+function calendarEvents(){
+  const evs = [];
+  DB.facturas.forEach(f => {
+    const e = estadoFactura(f);
+    if(e !== 'anulada') evs.push({date:f.vencimiento, title:'Vence '+f.id, type:'factura', ref:f.id});
+  });
+  DB.propuestas.forEach(p => evs.push({date:p.fecha, title:'Propuesta '+p.ref, type:'propuesta', ref:p.ref}));
+  DB.solicitudes.forEach(s => evs.push({date:s.fecha, title:'Solicitud '+s.ref, type:'solicitud', ref:s.ref}));
+  DB.remisiones.forEach(r => evs.push({date:r.fecha, title:'Remisión '+r.id, type:'remision', ref:r.id}));
+  DB.socialPosts.filter(p => p.fecha && p.estado === 'programado').forEach(p => evs.push({date:p.fecha, title:'Post '+p.id, type:'post', ref:p.id}));
+  DB.pagos.filter(p => p.fecha).forEach(p => evs.push({date:p.fecha, title:'Pago '+p.id, type:'pago', ref:p.id}));
+  return evs;
+}
+function eventsByDate(){
+  const map = {};
+  calendarEvents().forEach(ev => {
+    if(!map[ev.date]) map[ev.date] = [];
+    map[ev.date].push(ev);
+  });
+  return map;
+}
+function monthMatrix(year, month){
+  const first = new Date(year, month, 1);
+  const startDay = first.getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const cells = [];
+  for(let i = startDay - 1; i >= 0; i--){
+    cells.push({date: addDays(isoOf(year, month, 1), -(i + 1)), day: null, other: true});
+  }
+  for(let d = 1; d <= daysInMonth; d++){
+    cells.push({date: isoOf(year, month, d), day: d, other: false});
+  }
+  while(cells.length % 7 !== 0){
+    const last = cells[cells.length - 1].date;
+    cells.push({date: addDays(last, 1), day: null, other: true});
+  }
+  return cells;
+}
+
+/* =========================================================
+   4. PILLS
+   ========================================================= */
+const PILL = {
+  'Por revisar':'warn','En evaluación':'info','Respondida':'gray',
+  'Prospecto':'warn','Activo':'ok','Inactivo':'gray',
+  'En preparación':'warn','Enviada':'info','En revisión':'gray',
+  'Aprobado':'ok','Pendiente':'warn','Rechazado':'danger','En proceso':'info',
+  'Listo con IA':'ok','Generando':'info',
+  'publicado':'ok','programado':'info','borrador':'gray','error':'danger',
+  'completado':'ok','pendiente':'warn','reembolsado':'danger'
+};
+const PILL_ESTADO = {borrador:'gray', emitida:'info', pagada:'ok', vencida:'danger', anulada:'danger'};
+function pill(text, cls){ return `<span class="pill ${cls ?? PILL[text] ?? 'gray'}">${esc(text)}</span>`; }
+
+/* =========================================================
+   5. GRÁFICOS SVG
+   ========================================================= */
+function barChart(data, opts = {}){
+  const w = 420, h = 240;
+  const pad = {top:20, right:10, bottom:36, left:56};
+  const cw = w - pad.left - pad.right;
+  const ch = h - pad.top - pad.bottom;
+  const max = Math.max(...data.map(d => d.value), 1);
+  const step = cw / data.length;
+  const barW = step * 0.55;
+  const bars = data.map((d,i) => {
+    const bh = (d.value / max) * ch;
+    const x = pad.left + i * step + (step - barW) / 2;
+    const y = pad.top + ch - bh;
+    return `<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="${opts.color || '#1f6b4a'}"/>
+            <text x="${x + barW/2}" y="${h - 12}" text-anchor="middle" font-size="10" fill="#718078">${esc(d.label)}</text>`;
+  }).join('');
+  const ticks = 4;
+  const grid = [];
+  for(let i = 0; i <= ticks; i++){
+    const y = pad.top + ch - (i/ticks)*ch;
+    const val = max * i / ticks;
+    const lbl = val >= 1000 ? '$' + Math.round(val/1000) + 'k' : '$' + Math.round(val);
+    grid.push(`<line x1="${pad.left}" y1="${y}" x2="${w - pad.right}" y2="${y}" stroke="#eef2ef" stroke-width="1"/>
+               <text x="${pad.left - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="#718078">${lbl}</text>`);
+  }
+  return `<svg viewBox="0 0 ${w} ${h}" class="chart" role="img" aria-label="Gráfico de barras">${grid.join('')}${bars}</svg>`;
+}
+function donutChart(data){
+  const total = data.reduce((s,d) => s + d.value, 0) || 1;
+  const cx = 100, cy = 100, r = 70, sw = 26;
+  const circ = 2 * Math.PI * r;
+  let offset = 0;
+  const arcs = data.filter(d => d.value > 0).map(d => {
+    const frac = d.value / total;
+    const dash = circ * frac;
+    const seg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${d.color}" stroke-width="${sw}"
+      stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"/>`;
+    offset += dash;
+    return seg;
+  }).join('');
+  const legend = data.map(d => `
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px">
+      <span style="width:10px;height:10px;border-radius:2px;background:${d.color}"></span>
+      <span>${esc(d.label)} <b>(${d.value})</b></span>
+    </div>`).join('');
+  return `<div class="chart-wrap">
+    <svg viewBox="0 0 200 200" style="flex:0 0 180px;height:180px" role="img" aria-label="Gráfico circular">
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#eef2ef" stroke-width="${sw}"/>
+      ${arcs}
+      <text x="100" y="105" text-anchor="middle" font-size="22" font-weight="700" fill="#20312a">${total}</text>
+      <text x="100" y="123" text-anchor="middle" font-size="10" fill="#718078">Total</text>
+    </svg>
+    <div style="display:grid;gap:6px">${legend}</div>
+  </div>`;
+}
+
+/* =========================================================
+   6. CONFIGURACIÓN DE TABLAS
+   ========================================================= */
+const TABLES = {
+  solicitudes: {
+    eyebrow:'Atención comercial', title:'Solicitudes',
+    sub:'Clasificación, evaluación y seguimiento de necesidades.',
+    placeholder:'Buscar referencia u organización…',
+    data: () => DB.solicitudes,
+    search: ['ref','org','linea','prioridad','estado'],
+    sort: {key:'fecha', dir:'desc'},
+    cols: [
+      {key:'ref', label:'Referencia', sortable:true},
+      {key:'fecha', label:'Fecha', sortable:true, render:r => fmtDate(r.fecha)},
+      {key:'org', label:'Organización', sortable:true},
+      {key:'linea', label:'Línea de negocio', sortable:true},
+      {key:'prioridad', label:'Prioridad', sortable:true},
+      {key:'estado', label:'Estado', sortable:true, render:r => pill(r.estado)}
+    ]
+  },
+  clientes: {
+    eyebrow:'Cartera comercial', title:'Clientes',
+    sub:'Directorio y expedientes de organizaciones.',
+    placeholder:'Buscar cliente…',
+    data: () => DB.clientes,
+    search: ['nombre','contacto','correo','rnc','id','idioma'],
+    sort: {key:'nombre', dir:'asc'},
+    cols: [
+      {key:'nombre', label:'Organización', sortable:true},
+      {key:'contacto', label:'Contacto', sortable:true},
+      {key:'correo', label:'Correo', sortable:true},
+      {key:'idioma', label:'Idioma', sortable:true, render:r => pill(r.idioma || 'Español', 'info')},
+      {key:'relacion', label:'Relación', sortable:true, render:r => pill(r.relacion)},
+      {key:'id', label:'Expediente', sortable:true},
+      {key:'acciones', label:'', render:r => `<button class="btn secondary small" data-action="open-client" data-client="${esc(r.id)}">Abrir</button>`}
+    ]
+  },
+  propuestas: {
+    eyebrow:'Gestión de ofertas', title:'Propuestas',
+    sub:'Preparación, envío y seguimiento de cotizaciones.',
+    placeholder:'Buscar propuesta o cliente…',
+    data: () => DB.propuestas,
+    searchText: p => `${p.ref} ${p.servicio} ${clienteById(p.clienteId).nombre} ${p.estado}`,
+    sort: {key:'fecha', dir:'desc'},
+    cols: [
+      {key:'ref', label:'Referencia', sortable:true},
+      {key:'cliente', label:'Cliente', sortable:true, value:p => clienteById(p.clienteId).nombre, render:p => esc(clienteById(p.clienteId).nombre)},
+      {key:'servicio', label:'Servicio', sortable:true},
+      {key:'fecha', label:'Fecha', sortable:true, render:p => fmtDate(p.fecha)},
+      {key:'estado', label:'Estado', sortable:true, render:p => pill(p.estado)},
+      {key:'acciones', label:'', render:p => p.facturada
+        ? '<span class="pill">Facturada</span>'
+        : `<button class="btn secondary small" data-action="convertir" data-id="${esc(p.ref)}">Facturar</button>`}
+    ]
+  },
+  facturas: {
+    eyebrow:'Gestión de cobros', title:'Facturación',
+    sub:'Emisión, cobros y seguimiento de facturas.',
+    placeholder:'Buscar factura, NCF o cliente…',
+    data: () => DB.facturas,
+    searchText: f => `${f.id} ${f.ncf || ''} ${clienteById(f.clienteId).nombre} ${estadoFactura(f)}`,
+    sort: {key:'fecha', dir:'desc'},
+    filter: f => estadoFactura(f),
+    cols: [
+      {key:'id', label:'Referencia', sortable:true},
+      {key:'cliente', label:'Cliente', sortable:true, value:f => clienteById(f.clienteId).nombre, render:f => esc(clienteById(f.clienteId).nombre)},
+      {key:'fecha', label:'Fecha', sortable:true, render:f => fmtDate(f.fecha)},
+      {key:'vencimiento', label:'Vencimiento', sortable:true, render:f => fmtDate(f.vencimiento)},
+      {key:'total', label:'Total', sortable:true, value:f => calcFactura(f).total, render:f => fmtMoney(calcFactura(f).total)},
+      {key:'saldo', label:'Saldo', sortable:true, value:f => calcFactura(f).saldo, render:f => fmtMoney(calcFactura(f).saldo)},
+      {key:'estado', label:'Estado', sortable:true, value:f => estadoFactura(f), render:f => { const e = estadoFactura(f); return pill(cap(e), PILL_ESTADO[e]); }},
+      {key:'acciones', label:'', render:f => `<a class="link" href="#/facturacion/${esc(f.id)}">Ver</a>`}
+    ]
+  },
+  documentos: {
+    eyebrow:'Repositorio central', title:'Documentos',
+    sub:'Sube desde tu computadora o desde Google Drive.',
+    placeholder:'Buscar documento o cliente…',
+    data: () => DB.documentos,
+    searchText: d => `${d.id} ${d.nombre} ${d.tipo} ${clienteById(d.clienteId).nombre} ${d.formato} ${d.estado} ${d.origen}`,
+    sort: {key:'fecha', dir:'desc'},
+    filter: d => d.estado,
+    cols: [
+      {key:'id', label:'ID', sortable:true},
+      {key:'nombre', label:'Documento', sortable:true},
+      {key:'tipo', label:'Tipo', sortable:true},
+      {key:'cliente', label:'Cliente', sortable:true, value:d => clienteById(d.clienteId).nombre, render:d => esc(clienteById(d.clienteId).nombre)},
+      {key:'formato', label:'Formato', sortable:true},
+      {key:'estado', label:'Estado', sortable:true, render:d => pill(d.estado)},
+      {key:'origen', label:'Origen', sortable:true, render:d => pill(d.origen, d.origen === 'Google Drive' ? 'info' : 'gray')},
+      {key:'fecha', label:'Fecha', sortable:true, render:d => fmtDate(d.fecha)}
+    ]
+  }
+};
+
+/* =========================================================
+   7. ESTADO UI
+   ========================================================= */
+const ui = {};
+Object.keys(TABLES).forEach(id => {
+  ui[id] = {q:'', sort:{...TABLES[id].sort}, filtro:'todas'};
+});
+let calState = {year: 2026, month: 11};
+let configTab = 'perfil';
+
+/* =========================================================
+   8. TABLAS
+   ========================================================= */
+function filteredRows(id){
+  const cfg = TABLES[id];
+  const st = ui[id];
+  let rows = cfg.data().slice();
+  if(cfg.filter && st.filtro && st.filtro !== 'todas'){
+    rows = rows.filter(r => cfg.filter(r) === st.filtro);
+  }
+  const q = norm(st.q);
+  if(q){
+    rows = rows.filter(r => {
+      const text = cfg.searchText ? cfg.searchText(r) : (cfg.search || []).map(k => r[k]).join(' ');
+      return norm(text).includes(q);
+    });
+  }
+  const s = st.sort;
+  if(s && s.key){
+    const col = cfg.cols.find(c => c.key === s.key);
+    const get = col && col.value ? col.value : (r => r[s.key] ?? '');
+    rows.sort((a,b) => {
+      const va = get(a), vb = get(b);
+      let cmp;
+      if(typeof va === 'number' && typeof vb === 'number') cmp = va - vb;
+      else cmp = String(va).localeCompare(String(vb), 'es', {numeric:true});
+      return s.dir === 'asc' ? cmp : -cmp;
+    });
+  }
+  return rows;
+}
+function renderTable(id){
+  const cfg = TABLES[id];
+  const st = ui[id];
+  const rows = filteredRows(id);
+  const head = cfg.cols.map(c => {
+    if(!c.sortable) return `<th>${esc(c.label)}</th>`;
+    const active = st.sort.key === c.key;
+    const aria = active ? (st.sort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
+    return `<th class="sortable${active ? ' active' : ''}" data-sort="${esc(c.key)}" data-table="${esc(id)}" aria-sort="${aria}">${esc(c.label)}<span class="sort-ic" aria-hidden="true">${active ? (st.sort.dir === 'asc' ? '▲' : '▼') : '↕'}</span></th>`;
+  }).join('');
+  const body = rows.length
+    ? rows.map(r => `<tr>${cfg.cols.map(c => `<td>${c.render ? c.render(r) : esc(r[c.key] ?? '—')}</td>`).join('')}</tr>`).join('')
+    : `<tr><td colspan="${cfg.cols.length}"><div class="empty">Sin resultados para la búsqueda actual.</div></td></tr>`;
+  return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+function refreshTable(id){
+  const el = document.getElementById('table-' + id);
+  if(el) el.innerHTML = renderTable(id);
+  const c = document.getElementById('count-' + id);
+  if(c){
+    const n = filteredRows(id).length;
+    c.textContent = `${n} ${n === 1 ? 'resultado' : 'resultados'}`;
+  }
+}
+function listView(id, opts = {}){
+  const cfg = TABLES[id];
+  const st = ui[id];
+  const n = filteredRows(id).length;
+  return `
+    <div class="heading">
+      <div>
+        <div class="eyebrow">${esc(cfg.eyebrow)}</div>
+        <h1>${esc(cfg.title)}</h1>
+        <p class="sub">${esc(cfg.sub)}</p>
+      </div>
+      ${opts.action || ''}
+    </div>
+    <div class="toolbar">
+      <label class="sr-only" for="search-${id}">Buscar en ${esc(cfg.title)}</label>
+      <input id="search-${id}" class="search" data-search="${id}" type="search"
+             placeholder="${esc(cfg.placeholder)}" value="${esc(st.q)}">
+      <span class="pill gray" id="count-${id}" aria-live="polite">${n} ${n === 1 ? 'resultado' : 'resultados'}</span>
+      ${opts.extra || ''}
+    </div>
+    ${opts.filters || ''}
+    <div class="panel table-wrap" id="table-${id}">${renderTable(id)}</div>`;
+}
+
+/* =========================================================
+   9. MODAL CENTRADO + TOAST + CONFIRM
+   ========================================================= */
+function toast(msg, type){
+  const el = document.createElement('div');
+  el.className = 'toast' + (type === 'error' ? ' error' : '');
+  el.textContent = msg;
+  $('#toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3400);
+}
+let lastFocus = null;
+function openModal({title, body, footer, maxWidth}){
+  lastFocus = document.activeElement;
+  const root = $('#modal-root');
+  root.innerHTML = `
+    <div class="modal-backdrop">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"${maxWidth ? ` style="max-width:${maxWidth}px"` : ''}>
+        <div class="modal-head">
+          <h2 id="modal-title">${esc(title)}</h2>
+          <button class="icon-btn" data-close-modal aria-label="Cerrar">✕</button>
+        </div>
+        <div class="modal-body">${body}</div>
+        <div class="modal-foot">${footer}</div>
+      </div>
+    </div>`;
+  const backdrop = root.firstElementChild;
+  backdrop.addEventListener('click', e => {
+    if(e.target === backdrop || e.target.closest('[data-close-modal]')) closeModal();
+  });
+  const first = backdrop.querySelector('input, select, textarea, button:not([data-close-modal])');
+  if(first) first.focus();
+  return {backdrop};
+}
+function closeModal(){
+  const root = $('#modal-root');
+  if(!root.innerHTML.trim()) return;
+  root.innerHTML = '';
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+/* Escape: cierra primero el modal, luego el menú móvil */
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Escape') return;
+  const mr = document.getElementById('modal-root');
+  if(mr && mr.innerHTML.trim()){ closeModal(); return; }
+  const side = document.getElementById('side');
+  if(side && side.classList.contains('open')){
+    side.classList.remove('open');
+    const ov = document.getElementById('overlay');
+    if(ov) ov.classList.remove('show');
+  }
+});
+
+function confirmDialog(msg){
+  return new Promise(resolve => {
+    const {backdrop} = openModal({
+      title:'Confirmar acción',
+      body:`<p style="margin:0">${esc(msg)}</p>`,
+      footer:`<button class="btn secondary" id="c-no">Cancelar</button>
+              <button class="btn danger" id="c-si">Confirmar</button>`
+    });
+    backdrop.querySelector('#c-si').addEventListener('click', () => { closeModal(); resolve(true); });
+    backdrop.querySelector('#c-no').addEventListener('click', () => { closeModal(); resolve(false); });
+    backdrop.addEventListener('click', e => {
+      if(e.target === backdrop || e.target.closest('[data-close-modal]')) resolve(false);
+    });
+  });
+}
+
+/* =========================================================
+   10. FORMULARIOS
+   ========================================================= */
+const IDIOMAS = ['Español','English','Français','Português'];
+
+function openNewClientModal(){
+  const idiomaOpts = IDIOMAS.map(i => `<option>${i}</option>`).join('');
+  const {backdrop} = openModal({
+    title:'Añadir cliente',
+    body:`
+      <label class="field">Organización *
+        <input id="nc-nombre" placeholder="Nombre de la organización" required>
+      </label>
+      <div class="grid-2" style="margin-top:12px">
+        <label class="field">Contacto
+          <input id="nc-contacto" placeholder="Persona o departamento">
+        </label>
+        <label class="field">Correo
+          <input id="nc-correo" type="email" placeholder="correo@ejemplo.com">
+        </label>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <label class="field">RNC
+          <input id="nc-rnc" placeholder="1-01-00000-0">
+        </label>
+        <label class="field">Relación
+          <select id="nc-relacion">
+            <option>Prospecto</option><option>Activo</option><option>Inactivo</option>
+          </select>
+        </label>
+      </div>
+      <label class="field" style="margin-top:12px">Idioma de atención / documentos *
+        <select id="nc-idioma">${idiomaOpts}</select>
+      </label>`,
+    footer:`<button class="btn secondary" data-close-modal>Cancelar</button>
+            <button class="btn" id="nc-save">Guardar cliente</button>`
+  });
+  backdrop.querySelector('#nc-save').addEventListener('click', () => {
+    const nombre = backdrop.querySelector('#nc-nombre').value.trim();
+    const correo = backdrop.querySelector('#nc-correo').value.trim();
+    if(!nombre) return toast('El nombre es obligatorio', 'error');
+    if(correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return toast('Correo inválido', 'error');
+    DB.clientes.push({
+      id: nextClientId(), nombre,
+      contacto: backdrop.querySelector('#nc-contacto').value.trim(),
+      correo, rnc: backdrop.querySelector('#nc-rnc').value.trim(),
+      relacion: backdrop.querySelector('#nc-relacion').value,
+      idioma: backdrop.querySelector('#nc-idioma').value
+    });
+    closeModal();
+    toast('Cliente añadido');
+    if(parseHash().view === 'clientes') router(); else location.hash = '#/clientes';
+  });
+}
+
+function openNewSolicitudModal(){
+  const cliOpts = DB.clientes.map(c => `<option value="${esc(c.nombre)}">${esc(c.nombre)}</option>`).join('');
+  const servOpts = DB.servicios.map(s => `<option value="${esc(s.t)}">${esc(s.t)}</option>`).join('');
+  const {backdrop} = openModal({
+    title:'Registrar solicitud',
+    body:`
+      <label class="field">Organización *
+        <select id="ns-org">${cliOpts}</select>
+      </label>
+      <div class="grid-2" style="margin-top:12px">
+        <label class="field">Línea de negocio
+          <select id="ns-linea">${servOpts}</select>
+        </label>
+        <label class="field">Prioridad
+          <select id="ns-prioridad"><option>Alta</option><option>Media</option><option>Baja</option></select>
+        </label>
+      </div>
+      <label class="field" style="margin-top:12px">Estado
+        <select id="ns-estado"><option>Por revisar</option><option>En evaluación</option><option>Respondida</option></select>
+      </label>`,
+    footer:`<button class="btn secondary" data-close-modal>Cancelar</button>
+            <button class="btn" id="ns-save">Guardar solicitud</button>`
+  });
+  backdrop.querySelector('#ns-save').addEventListener('click', () => {
+    DB.solicitudes.push({
+      ref: nextSolicitudRef(), fecha: DEMO_TODAY,
+      org: backdrop.querySelector('#ns-org').value,
+      linea: backdrop.querySelector('#ns-linea').value,
+      prioridad: backdrop.querySelector('#ns-prioridad').value,
+      estado: backdrop.querySelector('#ns-estado').value
+    });
+    closeModal();
+    toast('Solicitud registrada');
+    if(parseHash().view === 'solicitudes') router(); else location.hash = '#/solicitudes';
+  });
+}
+
+function openNewPropuestaModal(){
+  const cliOpts = DB.clientes.map(c => `<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('');
+  const servOpts = DB.servicios.map(s => `<option value="${esc(s.t)}">${esc(s.t)}</option>`).join('');
+  const {backdrop} = openModal({
+    title:'Nueva propuesta',
+    body:`
+      <div class="grid-2">
+        <label class="field">Cliente *
+          <select id="np-cliente">${cliOpts}</select>
+        </label>
+        <label class="field">Servicio
+          <select id="np-servicio">${servOpts}</select>
+        </label>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <label class="field">Monto base (USD)
+          <input id="np-precio" type="number" min="0" step="0.01" value="0">
+        </label>
+        <label class="field">Estado
+          <select id="np-estado">
+            <option>En preparación</option><option>Enviada</option><option>En revisión</option>
+          </select>
+        </label>
+      </div>
+      <p class="muted" style="font-size:12px;margin:14px 0 0">Se aplicará ITBIS 18% por defecto. Puedes ajustar la factura al convertirla.</p>`,
+    footer:`<button class="btn secondary" data-close-modal>Cancelar</button>
+            <button class="btn" id="np-save">Guardar propuesta</button>`
+  });
+  backdrop.querySelector('#np-save').addEventListener('click', () => {
+    const precio = Number(backdrop.querySelector('#np-precio').value) || 0;
+    if(precio <= 0) return toast('Indica un monto mayor a 0', 'error');
+    const servicio = backdrop.querySelector('#np-servicio').value;
+    DB.propuestas.push({
+      ref: nextPropuestaRef(),
+      clienteId: backdrop.querySelector('#np-cliente').value,
+      servicio, fecha: DEMO_TODAY,
+      estado: backdrop.querySelector('#np-estado').value,
+      facturada: false,
+      lineas: [{desc: servicio, cant:1, precio, itbis:true}]
+    });
+    closeModal();
+    toast('Propuesta creada');
+    if(parseHash().view === 'propuestas') router(); else location.hash = '#/propuestas';
+  });
+}
+
+let uploadSource = 'local';
+
+function openUploadDocModal(){
+  uploadSource = 'local';
+  const cliOpts = DB.clientes.map(c => `<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('');
+  const driveOpts = DRIVE_FILES.map(f => `<option value="${f.id}">${esc(f.nombre)} (${esc(f.formato)}, ${esc(f.size)})</option>`).join('');
+
+  const {backdrop} = openModal({
+    title:'Subir documento',
+    body:`
+      <div class="tabs" style="margin-bottom:14px">
+        <button type="button" class="tab active" data-upload-src="local">💻 Mi computadora</button>
+        <button type="button" class="tab" data-upload-src="drive">☁ Google Drive</button>
+      </div>
+      <div id="upload-local">
+        <label class="field">Archivo *
+          <input type="file" id="up-file">
+        </label>
+        <div class="file-info" id="up-file-info">Ningún archivo seleccionado.</div>
+      </div>
+      <div id="upload-drive" style="display:none">
+        <label class="field">Archivo de Google Drive
+          <select id="up-drive-file">${driveOpts}</select>
+        </label>
+        <div class="file-info">Se registrará el enlace de Drive del archivo seleccionado.</div>
+      </div>
+      <div class="grid-2" style="margin-top:14px">
+        <label class="field">Nombre del documento *
+          <input id="ud-nombre" placeholder="Ej. Propuesta ISO 9001">
+        </label>
+        <label class="field">Tipo
+          <select id="ud-tipo">
+            <option>Propuesta</option><option>Contrato</option>
+            <option>Entregable</option><option>Plano</option><option>Otro</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <label class="field">Formato
+          <select id="ud-formato">
+            <option>PDF</option><option>DOCX</option><option>XLSX</option><option>DWG</option>
+          </select>
+        </label>
+        <label class="field">Cliente
+          <select id="ud-cliente">${cliOpts}</select>
+        </label>
+      </div>
+      <label class="field" style="margin-top:12px">Estado
+        <select id="ud-estado">
+          <option>Pendiente</option><option>En revisión</option><option>Aprobado</option>
+        </select>
+      </label>
+      <p class="muted" style="font-size:12px;margin:14px 0 0">El archivo se registra en el repositorio y queda disponible para el expediente del cliente.</p>`,
+    footer:`<button class="btn secondary" data-close-modal>Cancelar</button>
+            <button class="btn" id="ud-save">Registrar documento</button>`
+  });
+
+  backdrop.addEventListener('click', e => {
+    const t = e.target.closest('[data-upload-src]');
+    if(!t) return;
+    uploadSource = t.dataset.uploadSrc;
+    backdrop.querySelectorAll('[data-upload-src]').forEach(b => b.classList.toggle('active', b === t));
+    backdrop.querySelector('#upload-local').style.display = uploadSource === 'local' ? '' : 'none';
+    backdrop.querySelector('#upload-drive').style.display = uploadSource === 'drive' ? '' : 'none';
+  });
+
+  const fileEl = backdrop.querySelector('#up-file');
+  fileEl.addEventListener('change', () => {
+    const f = fileEl.files[0];
+    if(f){
+      backdrop.querySelector('#up-file-info').textContent = `Archivo: ${f.name} (${Math.max(1, Math.round(f.size/1024))} KB)`;
+      const nomEl = backdrop.querySelector('#ud-nombre');
+      if(!nomEl.value) nomEl.value = f.name.replace(/\.[^.]+$/, '');
+      const ext = (f.name.split('.').pop() || '').toUpperCase();
+      if(['PDF','DOCX','XLSX','DWG'].includes(ext)){
+        const fmt = backdrop.querySelector('#ud-formato');
+        if([...fmt.options].some(o => o.value === ext)) fmt.value = ext;
+      }
+    } else {
+      backdrop.querySelector('#up-file-info').textContent = 'Ningún archivo seleccionado.';
+    }
+  });
+
+  const driveEl = backdrop.querySelector('#up-drive-file');
+  driveEl.addEventListener('change', () => {
+    const df = DRIVE_FILES.find(f => f.id === driveEl.value);
+    if(df){
+      const nomEl = backdrop.querySelector('#ud-nombre');
+      if(!nomEl.value) nomEl.value = df.nombre;
+      const fmt = backdrop.querySelector('#ud-formato');
+      if([...fmt.options].some(o => o.value === df.formato)) fmt.value = df.formato;
+    }
+  });
+
+  backdrop.querySelector('#ud-save').addEventListener('click', () => {
+    const nombre = backdrop.querySelector('#ud-nombre').value.trim();
+    if(!nombre) return toast('El nombre es obligatorio', 'error');
+    let origen = 'Local';
+    if(uploadSource === 'local'){
+      if(!fileEl.files[0]) return toast('Selecciona un archivo de tu computadora', 'error');
+    } else {
+      origen = 'Google Drive';
+    }
+    DB.documentos.push({
+      id: nextDocId(), nombre,
+      tipo: backdrop.querySelector('#ud-tipo').value,
+      clienteId: backdrop.querySelector('#ud-cliente').value,
+      formato: backdrop.querySelector('#ud-formato').value,
+      estado: backdrop.querySelector('#ud-estado').value,
+      fecha: DEMO_TODAY,
+      origen
+    });
+    closeModal();
+    toast(`Documento registrado desde ${origen}`);
+    if(parseHash().view === 'documentos') router(); else location.hash = '#/documentos';
+  });
+}
+
+/* =========================================================
+   11. FACTURACIÓN
+   ========================================================= */
+let draft = null;
+function draftLinesHTML(){
+  const rows = draft.lineas.map((l,i) => `
+    <tr data-idx="${i}">
+      <td><input data-line-field="desc" value="${esc(l.desc)}" placeholder="Descripción del servicio"
+                 aria-label="Descripción de la línea ${i+1}"></td>
+      <td style="width:80px"><input data-line-field="cant" type="number" min="1" step="1" value="${l.cant}"
+                 aria-label="Cantidad de la línea ${i+1}"></td>
+      <td style="width:130px"><input data-line-field="precio" type="number" min="0" step="0.01" value="${l.precio}"
+                 aria-label="Precio de la línea ${i+1}"></td>
+      <td style="width:80px;text-align:center"><input data-line-field="itbis" type="checkbox" ${l.itbis ? 'checked' : ''}
+                 aria-label="Aplica ITBIS a la línea ${i+1}"></td>
+      <td style="width:40px"><button class="icon-btn" type="button" data-remove-line="${i}"
+                 aria-label="Eliminar línea ${i+1}">✕</button></td>
+    </tr>`).join('');
+  return `<table class="lines">
+    <thead><tr><th>Descripción</th><th>Cant.</th><th>Precio</th><th>ITBIS 18%</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+}
+function draftTotalsHTML(){
+  const c = calcLineas(draft.lineas);
+  return `
+    <div><span>Subtotal</span><span>${fmtMoney(c.sub)}</span></div>
+    <div><span>ITBIS (18%)</span><span>${fmtMoney(c.itb)}</span></div>
+    <div class="total"><span>Total</span><span>${fmtMoney(c.total)}</span></div>`;
+}
+function openInvoiceModal(prefill){
+  draft = {
+    clienteId: prefill?.clienteId || DB.clientes[0].id,
+    propuestaId: prefill?.propuestaId || '',
+    vencimiento: addDays(DEMO_TODAY, 30),
+    lineas: prefill?.lineas ? prefill.lineas.map(l => ({...l})) : [{desc:'', cant:1, precio:0, itbis:true}]
+  };
+  const clientesOpts = DB.clientes.map(c =>
+    `<option value="${esc(c.id)}" ${c.id === draft.clienteId ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('');
+  const propuestasOpts = `<option value="">— Sin propuesta —</option>` + DB.propuestas.map(p =>
+    `<option value="${esc(p.ref)}" ${p.ref === draft.propuestaId ? 'selected' : ''}>${esc(p.ref)} · ${esc(p.servicio)}</option>`).join('');
+  const body = `
+    <div class="grid-2">
+      <label class="field">Cliente
+        <select id="f-cliente">${clientesOpts}</select>
+      </label>
+      <label class="field">Propuesta (opcional)
+        <select id="f-propuesta">${propuestasOpts}</select>
+      </label>
+    </div>
+    <label class="field" style="margin-top:12px">Fecha de vencimiento
+      <input type="date" id="f-venc" value="${esc(draft.vencimiento)}">
+    </label>
+    <h3>Líneas de la factura</h3>
+    <div id="draft-lines" class="table-wrap">${draftLinesHTML()}</div>
+    <button class="btn secondary small" type="button" id="add-line">＋ Añadir línea</button>
+    <div id="draft-totales" class="totales">${draftTotalsHTML()}</div>`;
+  const footer = `<button class="btn secondary" data-close-modal>Cancelar</button>
+                  <button class="btn" id="save-invoice">Guardar borrador</button>`;
+  const {backdrop} = openModal({title:'Nueva factura', body, footer});
+  const paint = () => {
+    backdrop.querySelector('#draft-lines').innerHTML = draftLinesHTML();
+    backdrop.querySelector('#draft-totales').innerHTML = draftTotalsHTML();
+  };
+  const paintTotals = () => {
+    backdrop.querySelector('#draft-totales').innerHTML = draftTotalsHTML();
+  };
+  backdrop.addEventListener('input', e => {
+    const f = e.target.closest('[data-line-field]');
+    if(f){
+      const tr = f.closest('tr');
+      const idx = Number(tr.dataset.idx);
+      const field = f.dataset.lineField;
+      const v = f.type === 'checkbox' ? f.checked
+              : f.type === 'number' ? (Number(f.value) || 0) : f.value;
+      draft.lineas[idx][field] = v;
+      paintTotals();
+    }
+    if(e.target.id === 'f-venc') draft.vencimiento = e.target.value;
+  });
+  backdrop.addEventListener('change', e => {
+    if(e.target.id === 'f-cliente') draft.clienteId = e.target.value;
+    if(e.target.id === 'f-propuesta'){
+      const p = DB.propuestas.find(x => x.ref === e.target.value);
+      if(p){
+        draft.propuestaId = p.ref;
+        draft.clienteId = p.clienteId;
+        draft.lineas = p.lineas.map(l => ({...l}));
+        backdrop.querySelector('#f-cliente').value = p.clienteId;
+        paint();
+      } else draft.propuestaId = '';
+    }
+  });
+  backdrop.addEventListener('click', e => {
+    if(e.target.closest('#add-line')){
+      draft.lineas.push({desc:'', cant:1, precio:0, itbis:true});
+      paint();
+    }
+    const rm = e.target.closest('[data-remove-line]');
+    if(rm){
+      if(draft.lineas.length <= 1) return toast('Debe existir al menos una línea', 'error');
+      draft.lineas.splice(Number(rm.dataset.removeLine), 1);
+      paint();
+    }
+    if(e.target.closest('#save-invoice')) saveInvoice();
+  });
+}
+function saveInvoice(){
+  if(!draft.clienteId) return toast('Selecciona un cliente', 'error');
+  const validas = draft.lineas
+    .map(l => ({...l, desc: String(l.desc || '').trim(), cant: Number(l.cant) || 1, precio: Number(l.precio) || 0}))
+    .filter(l => l.desc && l.precio > 0);
+  if(!validas.length) return toast('Añade al menos una línea con descripción y precio', 'error');
+  if(!draft.vencimiento) return toast('Indica la fecha de vencimiento', 'error');
+  const f = {
+    id: nextFacturaId(), ncf:'', clienteId: draft.clienteId, propuestaId: draft.propuestaId,
+    fecha: DEMO_TODAY, vencimiento: draft.vencimiento, estado:'borrador',
+    lineas: validas.map(l => ({desc:l.desc, cant:l.cant, precio:l.precio, itbis:!!l.itbis})),
+    pagos: []
+  };
+  DB.facturas.push(f);
+  if(draft.propuestaId){
+    const p = DB.propuestas.find(x => x.ref === draft.propuestaId);
+    if(p) p.facturada = true;
+  }
+  closeModal();
+  toast('Factura ' + f.id + ' creada como borrador');
+  location.hash = '#/facturacion/' + f.id;
+}
+function emitirFactura(id){
+  const f = DB.facturas.find(x => x.id === id);
+  if(!f) return;
+  if(f.estado !== 'borrador') return toast('La factura ya fue emitida', 'error');
+  f.estado = 'emitida';
+  if(!f.ncf) f.ncf = nextNCF();
+  toast('Factura ' + f.id + ' emitida');
+  router();
+}
+function anularFactura(id){
+  const f = DB.facturas.find(x => x.id === id);
+  if(!f) return;
+  confirmDialog(`¿Anular la factura ${f.id}?`).then(ok => {
+    if(!ok) return;
+    f.estado = 'anulada';
+    toast('Factura ' + f.id + ' anulada');
+    router();
+  });
+}
+function openPagoModal(id){
+  const f = DB.facturas.find(x => x.id === id);
+  if(!f) return;
+  const c = calcFactura(f);
+  const {backdrop} = openModal({
+    title:'Registrar pago',
+    body:`
+      <p class="sub" style="margin:0 0 14px">Factura <b>${esc(f.id)}</b> · Saldo pendiente <b>${fmtMoney(c.saldo)}</b></p>
+      <div class="grid-2">
+        <label class="field">Monto (USD)
+          <input type="number" id="p-monto" min="0.01" step="0.01" value="${c.saldo}">
+        </label>
+        <label class="field">Fecha
+          <input type="date" id="p-fecha" value="${DEMO_TODAY}">
+        </label>
+      </div>
+      <label class="field" style="margin-top:12px">Método
+        <select id="p-metodo">
+          <option>Transferencia</option><option>Efectivo</option>
+          <option>Cheque</option><option>Tarjeta</option>
+        </select>
+      </label>`,
+    footer:`<button class="btn secondary" data-close-modal>Cancelar</button>
+            <button class="btn" id="save-pago">Registrar pago</button>`
+  });
+  backdrop.querySelector('#save-pago').addEventListener('click', () => {
+    const monto = Number(backdrop.querySelector('#p-monto').value);
+    if(!monto || monto <= 0) return toast('Monto inválido', 'error');
+    if(monto > c.saldo + 0.01) return toast('El monto excede el saldo pendiente', 'error');
+    f.pagos.push({
+      fecha: backdrop.querySelector('#p-fecha').value || DEMO_TODAY,
+      monto: round2(monto),
+      metodo: backdrop.querySelector('#p-metodo').value
+    });
+    closeModal();
+    toast('Pago registrado');
+    router();
+  });
+}
+
+/* =========================================================
+   12. EXPEDIENTE DE CLIENTE
+   ========================================================= */
+function openClientModal(clientId){
+  const c = DB.clientes.find(x => x.id === clientId);
+  if(!c) return toast('Cliente no encontrado', 'error');
+  const sols = solicitudesDeCliente(c);
+  const docs = docsForClient(c);
+  const props = propuestasDisponibles(c);
+  const rems = DB.remisiones.filter(r => r.clienteId === clientId);
+  const solHtml = sols.length
+    ? `<div class="table-wrap"><table><thead><tr><th>Referencia</th><th>Fecha</th><th>Línea</th><th>Estado</th></tr></thead><tbody>${sols.map(s => `<tr><td>${esc(s.ref)}</td><td>${fmtDate(s.fecha)}</td><td>${esc(s.linea)}</td><td>${pill(s.estado)}</td></tr>`).join('')}</tbody></table></div>`
+    : `<div class="empty">Sin solicitudes registradas para este cliente.</div>`;
+  const docHtml = docs.map(d => `<tr><td>${esc(d.name)}</td><td>${esc(d.fmt)}</td><td>${d.ok ? '<span class="pill">Cargado</span>' : '<span class="pill warn">Pendiente</span>'}</td></tr>`).join('');
+  const propHtml = props.length
+    ? props.map(p => `<tr>
+        <td>${esc(p.source)}</td><td>${esc(p.ref)}</td><td>${esc(p.title)}</td>
+        <td>${esc(p.format)}</td>
+        <td>${p.ready ? '<span class="pill">Listo</span>' : '<span class="pill warn">Revisar</span>'}</td>
+      </tr>`).join('')
+    : `<tr><td colspan="5"><div class="empty">Sin entregables disponibles.</div></td></tr>`;
+  const opts = props.map(p => `<option value="${esc(p.ref)}">${esc(p.source)} · ${esc(p.ref)} · ${esc(p.title)}</option>`).join('');
+  const remRows = rems.length
+    ? rems.map(r => `<tr><td>${esc(r.id)}</td><td>${fmtDate(r.fecha)}</td><td>${esc(r.itemRef)}</td><td>${esc(r.format)}</td><td>${esc(r.model)}</td></tr>`).join('')
+    : `<tr><td colspan="5"><div class="empty">Sin remisiones registradas.</div></td></tr>`;
+  const idioma = c.idioma || 'Español';
+  const body = `
+    <div class="panel" style="padding:16px;margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>
+          <div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.1em">Expediente</div>
+          <div style="font-size:18px;font-weight:750">${esc(c.nombre)}</div>
+          <div class="muted" style="font-size:12px">${esc(c.contacto)} · ${esc(c.correo)}</div>
+        </div>
+        <div style="text-align:right">
+          <div><b>RNC:</b> ${esc(c.rnc || '—')}</div>
+          <div><b>Expediente:</b> ${esc(c.id)}</div>
+          <div style="margin-top:4px">${pill(c.relacion)} ${pill(idioma, 'info')}</div>
+        </div>
+      </div>
+    </div>
+    <h3>Solicitudes del cliente</h3>
+    ${solHtml}
+    <h3>Documentos requeridos</h3>
+    <div class="table-wrap"><table><thead><tr><th>Documento</th><th>Formato</th><th>Estado</th></tr></thead><tbody>${docHtml}</tbody></table></div>
+    <h3>Propuestas y entregables disponibles</h3>
+    <div class="table-wrap"><table><thead><tr><th>Origen</th><th>Ref.</th><th>Título</th><th>Formato</th><th>Estado</th></tr></thead><tbody>${propHtml}</tbody></table></div>
+    <h3>Remisión automática</h3>
+    <p class="sub" style="margin:0 0 10px;font-size:13px">El cliente solicita documentos en <b>${esc(idioma)}</b>. Selecciona un entregable y el formato solicitado; se genera una solicitud al modelo que mejor se adapte.</p>
+    <div class="grid-2">
+      <label class="field">Entregable
+        <select id="rem-item">${opts || '<option value="">Sin entregables</option>'}</select>
+      </label>
+      <label class="field">Formato solicitado
+        <select id="rem-format">
+          <option>PDF</option><option>DWG (planos)</option><option>XLSX</option><option>DOCX</option>
+        </select>
+      </label>
+    </div>
+    <div style="margin-top:12px">
+      <button class="btn" data-action="remitir" data-client="${esc(c.id)}" ${props.length ? '' : 'disabled'}>Activar remisión automática</button>
+    </div>
+    <div id="rem-result" aria-live="polite"></div>
+    <h3>Historial de remisiones</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Fecha</th><th>Entregable</th><th>Formato</th><th>Modelo</th></tr></thead>
+      <tbody id="rem-history-body">${remRows}</tbody>
+    </table></div>`;
+  openModal({title:'Expediente de cliente', body, footer:`<button class="btn secondary" data-close-modal>Cerrar</button>`, maxWidth: 920});
+}
+function doRemitir(clientId){
+  const itemRef = document.getElementById('rem-item')?.value;
+  const format = document.getElementById('rem-format')?.value || 'PDF';
+  if(!itemRef) return toast('Selecciona un entregable', 'error');
+  const c = DB.clientes.find(x => x.id === clientId);
+  const item = propuestasDisponibles(c).find(p => p.ref === itemRef);
+  const model = pickModel(format, item?.tipo);
+  const rem = {
+    id: 'REM-' + String(DB.remisiones.length + 1).padStart(3,'0'),
+    clienteId: clientId, itemRef, format, model: model.model, fecha: DEMO_TODAY
+  };
+  DB.remisiones.push(rem);
+  const res = document.getElementById('rem-result');
+  if(res){
+    res.innerHTML = `<div class="task" style="margin-top:14px">
+        <div class="task-title">Solicitud generada · ${esc(rem.id)}</div>
+        <div class="task-sub">Modelo: <b>${esc(model.model)}</b><br>${esc(model.reason)}<br>Idioma: <b>${esc(c.idioma || 'Español')}</b></div>
+        <div class="muted" style="font-size:12px">Entregable: ${esc(item?.title || itemRef)} · Formato: ${esc(format)} · Cliente: ${esc(c.nombre)}</div>
+      </div>`;
+  }
+  const tbody = document.getElementById('rem-history-body');
+  if(tbody){
+    const list = DB.remisiones.filter(r => r.clienteId === clientId);
+    tbody.innerHTML = list.map(r => `<tr><td>${esc(r.id)}</td><td>${fmtDate(r.fecha)}</td><td>${esc(r.itemRef)}</td><td>${esc(r.format)}</td><td>${esc(r.model)}</td></tr>`).join('');
+  }
+  toast('Remisión ' + rem.id + ' generada · modelo ' + model.model);
+}
+
+/* =========================================================
+   13. VISTAS
+   ========================================================= */
+function renderDashboard(){
+  const sol = DB.solicitudes;
+  const porRevisar = sol.filter(s => s.estado === 'Por revisar').length;
+  const propPend = DB.propuestas.filter(p => p.estado === 'En preparación' || p.estado === 'En revisión').length;
+  const activas = DB.facturas.filter(f => !['anulada','borrador'].includes(estadoFactura(f)));
+  const porCobrar = activas.reduce((s,f) => s + calcFactura(f).saldo, 0);
+  const vencidas = activas.filter(f => estadoFactura(f) === 'vencida').length;
+  const recientes = sol.slice().sort((a,b) => b.fecha.localeCompare(a.fecha)).slice(0,4);
+  const filas = recientes.map(s => `
+    <tr><td>${esc(s.ref)}</td><td>${esc(s.org)}</td><td>${esc(s.linea)}</td><td>${pill(s.estado)}</td></tr>`).join('');
+  const estados = {borrador:0, emitida:0, vencida:0, pagada:0};
+  DB.facturas.forEach(f => { estados[estadoFactura(f)]++; });
+  const donutData = [
+    {label:'Emitidas', value: estados.emitida, color:'#2b5b9b'},
+    {label:'Vencidas', value: estados.vencida, color:'#9b2c2c'},
+    {label:'Pagadas',  value: estados.pagada,  color:'#1f6b4a'},
+    {label:'Borradores', value: estados.borrador, color:'#69766e'}
+  ];
+  const postsProg = DB.socialPosts.filter(p => p.estado === 'programado').length;
+  const pagosTotal = DB.pagos.reduce((s,p) => s + (Number(p.monto) || 0), 0);
+  return `
+    <div class="heading">
+      <div>
+        <div class="eyebrow">Centro de control</div>
+        <h1>Resumen general</h1>
+        <p class="sub">Seguimiento comercial y operativo de BGIC.</p>
+      </div>
+      <button class="btn" data-action="new-solicitud">＋ Nueva solicitud</button>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="metric-label">Solicitudes recibidas</div><div class="metric">${sol.length}</div><div class="delta">${porRevisar} pendientes de clasificación</div></div>
+      <div class="card"><div class="metric-label">Clientes registrados</div><div class="metric">${String(DB.clientes.length).padStart(2,'0')}</div><div class="delta">Cartera activa</div></div>
+      <div class="card"><div class="metric-label">Por cobrar (USD)</div><div class="metric" style="font-size:22px">${fmtMoney(porCobrar)}</div><div class="delta">${vencidas} factura${vencidas === 1 ? '' : 's'} vencida${vencidas === 1 ? '' : 's'}</div></div>
+      <div class="card"><div class="metric-label">Pagos recibidos (USD)</div><div class="metric" style="font-size:22px">${fmtMoney(pagosTotal)}</div><div class="delta">${DB.pagos.length} pagos · ${postsProg} posts programados</div></div>
+    </div>
+    <div class="grid2" style="margin-bottom:24px">
+      <div class="panel">
+        <div class="panel-head"><h2>Facturación mensual (USD)</h2><span class="pill gray">2026</span></div>
+        ${barChart(DB.mensual)}
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Distribución de facturas</h2><span class="pill gray">Estados</span></div>
+        ${donutChart(donutData)}
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="panel-head"><h2>Solicitudes recientes</h2><a class="btn secondary small" href="#/solicitudes">Ver todas</a></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Referencia</th><th>Organización</th><th>Línea</th><th>Estado</th></tr></thead>
+          <tbody>${filas}</tbody>
+        </table></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Actividad reciente</h2><span class="pill">En vivo</span></div>
+        <div class="activity">
+          <div class="activity-item"><i class="dot"></i><div><strong>Nueva solicitud recibida</strong><span>Ingeniería civil · hace 2 horas</span></div></div>
+          <div class="activity-item"><i class="dot"></i><div><strong>Documento subido desde Google Drive</strong><span>Propuesta ISO 9001 · hace 2 días</span></div></div>
+          <div class="activity-item"><i class="dot"></i><div><strong>Pago recibido por PayPal</strong><span>PAY-001 · hace 5 días</span></div></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderServicios(){
+  const items = DB.servicios.map(s => {
+    const docs = DB.serviciosDocs[s.n] || [];
+    const listos = docs.filter(d => d.estado === 'Listo con IA').length;
+    return `<div class="service" data-action="open-servicio" data-n="${esc(s.n)}">
+      <b>${esc(s.n)} · ${esc(s.t)}</b>
+      <span>${esc(s.d)}</span>
+      <div class="svc-count">${docs.length} documento(s) · ${listos} listo(s) con IA</div>
+    </div>`;
+  }).join('');
+  return `
+    <div class="heading">
+      <div><div class="eyebrow">Catálogo interno</div><h1>Líneas de negocio</h1><p class="sub">Haz clic en una línea para ver su documentación lista con IA.</p></div>
+    </div>
+    <div class="service-grid">${items}</div>`;
+}
+
+function openServicioModal(n){
+  const s = DB.servicios.find(x => x.n === n);
+  if(!s) return;
+  const docs = DB.serviciosDocs[n] || [];
+  const rows = docs.length
+    ? docs.map((d,i) => `<tr>
+        <td>${esc(d.nombre)}</td>
+        <td>${pill(d.estado)}</td>
+        <td>${esc(d.modelo)}</td>
+        <td>${esc(d.formato)}</td>
+        <td>${fmtDate(d.fecha)}</td>
+        <td>
+          <button class="btn secondary small" data-action="svc-doc-view" data-n="${esc(n)}" data-idx="${i}">Ver</button>
+          <button class="btn secondary small" data-action="svc-doc-regen" data-n="${esc(n)}" data-idx="${i}">Regenerar</button>
+        </td>
+      </tr>`).join('')
+    : `<tr><td colspan="6"><div class="empty">Sin documentación generada todavía.</div></td></tr>`;
+  const body = `
+    <div class="panel" style="padding:16px;margin-bottom:16px">
+      <div class="eyebrow">Línea de negocio ${esc(s.n)}</div>
+      <div style="font-size:18px;font-weight:750">${esc(s.t)}</div>
+      <div class="muted" style="font-size:13px;margin-top:4px">${esc(s.d)}</div>
+    </div>
+    <h3>Documentación lista con IA</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Documento</th><th>Estado</th><th>Modelo IA</th><th>Formato</th><th>Fecha</th><th>Acciones</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <div style="margin-top:14px">
+      <button class="btn" data-action="svc-doc-gen" data-n="${esc(n)}">＋ Generar documentación con IA</button>
+    </div>`;
+  openModal({title:'Documentación de ' + s.t, body, footer:`<button class="btn secondary" data-close-modal>Cerrar</button>`, maxWidth: 920});
+}
+
+function genSvcDoc(n){
+  const s = DB.servicios.find(x => x.n === n);
+  if(!s) return;
+  if(!DB.serviciosDocs[n]) DB.serviciosDocs[n] = [];
+  DB.serviciosDocs[n].push({
+    nombre: 'Documento generado · ' + s.t,
+    estado:'Generando',
+    modelo:'GPT-4o',
+    formato:'DOCX',
+    fecha: DEMO_TODAY
+  });
+  toast('Generación con IA iniciada');
+  closeModal();
+  openServicioModal(n);
+}
+
+function regenSvcDoc(n, idx){
+  const d = DB.serviciosDocs[n]?.[idx];
+  if(!d) return;
+  d.estado = 'Generando';
+  d.fecha = DEMO_TODAY;
+  toast('Regenerando con ' + d.modelo);
+  closeModal();
+  openServicioModal(n);
+}
+
+function viewSvcDoc(n, idx){
+  const d = DB.serviciosDocs[n]?.[idx];
+  if(!d) return;
+  openModal({
+    title: d.nombre,
+    body: `
+      <div class="grid-2">
+        <div><div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Estado</div><div>${pill(d.estado)}</div></div>
+        <div><div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Modelo IA</div><div>${esc(d.modelo)}</div></div>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <div><div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Formato</div><div>${esc(d.formato)}</div></div>
+        <div><div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Fecha</div><div>${fmtDate(d.fecha)}</div></div>
+      </div>
+      <p class="muted" style="font-size:12px;margin-top:14px">El archivo se abre desde el repositorio o Drive.</p>`,
+    footer:`<button class="btn secondary" data-close-modal>Cerrar</button>`
+  });
+}
+
+function renderDocumentos(){
+  const gdrive = DB.integraciones.find(i => i.id === 'gdrive');
+  const filtros = ['todas','Aprobado','En revisión','Pendiente'];
+  const pills = filtros.map(f => {
+    const n = f === 'todas' ? DB.documentos.length : DB.documentos.filter(d => d.estado === f).length;
+    return `<button class="filter-pill${ui.documentos.filtro === f ? ' active' : ''}"
+              data-filter="documentos" data-value="${f}">${f === 'todas' ? 'Todas' : f} (${n})</button>`;
+  }).join('');
+  const n = filteredRows('documentos').length;
+  const fromDrive = DB.documentos.filter(d => d.origen === 'Google Drive').length;
+  return `
+    <div class="heading">
+      <div>
+        <div class="eyebrow">Repositorio central</div>
+        <h1>Documentos</h1>
+        <p class="sub">${DB.documentos.length} documentos · ${fromDrive} desde Google Drive · ${DB.documentos.length - fromDrive} locales.</p>
+      </div>
+      <div class="actions">
+        <span class="pill ${gdrive?.estado === 'conectado' ? '' : 'gray'}">Drive · ${gdrive?.estado === 'conectado' ? 'Conectado' : 'Desconectado'}</span>
+        <button class="btn" data-action="upload-doc">＋ Subir documento</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <label class="sr-only" for="search-documentos">Buscar documentos</label>
+      <input id="search-documentos" class="search" data-search="documentos" type="search"
+             placeholder="Buscar documento o cliente…" value="${esc(ui.documentos.q)}">
+      <span class="pill gray" id="count-documentos" aria-live="polite">${n} ${n === 1 ? 'resultado' : 'resultados'}</span>
+    </div>
+    <div class="filters">${pills}</div>
+    <div class="panel table-wrap" id="table-documentos">${renderTable('documentos')}</div>`;
+}
+
+function renderKanban(){
+  const cols = KANBAN_COLS.map(col => {
+    const cards = DB.kanban.filter(k => k.estado === col.key);
+    const cardsHtml = cards.map(k => {
+      const cli = clienteById(k.clienteId);
+      return `<div class="kanban-card" draggable="true" data-id="${esc(k.id)}">
+        <div class="card-title">${esc(k.titulo)}</div>
+        <div class="card-meta">
+          <span class="card-ref">${esc(k.ref)}</span>
+          <span>${esc(cli.nombre)}</span>
+          ${pill(k.prioridad)}
+        </div>
+        <div class="card-foot">
+          <span class="muted" style="font-size:11px">${fmtDate(k.fecha)}</span>
+          <button class="icon-btn" data-action="kanban-card" data-id="${esc(k.id)}" aria-label="Ver tarjeta">⋯</button>
+        </div>
+      </div>`;
+    }).join('');
+    return `<div class="kanban-col" data-col="${col.key}">
+      <div class="kanban-col-head">
+        <span>${esc(col.label)}</span>
+        <span class="count">${cards.length}</span>
+      </div>
+      <div class="kanban-col-body">${cardsHtml || '<div class="muted" style="font-size:11px;padding:8px">Sin tarjetas</div>'}</div>
+    </div>`;
+  }).join('');
+  return `
+    <div class="heading">
+      <div>
+        <div class="eyebrow">Seguimiento</div>
+        <h1>Kanban</h1>
+        <p class="sub">Arrastra las tarjetas entre columnas para actualizar el estado del seguimiento.</p>
+      </div>
+      <div class="actions"><span class="pill gray">${DB.kanban.length} tarjetas</span></div>
+    </div>
+    <div class="kanban">${cols}</div>`;
+}
+
+function renderCalendario(){
+  const gcal = DB.integraciones.find(i => i.id === 'gcal');
+  const matrix = monthMatrix(calState.year, calState.month);
+  const byDate = eventsByDate();
+  const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const dows = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const cells = matrix.map(c => {
+    const evs = byDate[c.date] || [];
+    const isToday = c.date === DEMO_TODAY;
+    const dayNum = c.day || Number(c.date.slice(-2));
+    return `<div class="cal-cell${c.other ? ' other' : ''}${isToday ? ' today' : ''}">
+      <div class="day">${dayNum}</div>
+      ${evs.slice(0,3).map(ev => `<span class="cal-event ${ev.type}" title="${esc(ev.title)}">${esc(ev.title)}</span>`).join('')}
+      ${evs.length > 3 ? `<span class="muted" style="font-size:10px">+${evs.length - 3} más</span>` : ''}
+    </div>`;
+  }).join('');
+  return `
+    <div class="heading">
+      <div>
+        <div class="eyebrow">Agenda</div>
+        <h1>Calendario</h1>
+        <p class="sub">Vencimientos, propuestas, solicitudes, remisiones y publicaciones programadas.</p>
+      </div>
+      <div class="actions">
+        <span class="pill ${gcal?.estado === 'conectado' ? '' : 'gray'}">Google Calendar · ${gcal?.estado === 'conectado' ? 'Conectado' : 'Desconectado'}</span>
+        <button class="btn secondary" data-action="sync-gcal">↻ Sincronizar</button>
+      </div>
+    </div>
+    <div class="calendar">
+      <div class="cal-toolbar">
+        <button class="btn secondary small" data-action="cal-prev" aria-label="Mes anterior">←</button>
+        <h2>${monthNames[calState.month]} ${calState.year}</h2>
+        <button class="btn secondary small" data-action="cal-today">Hoy</button>
+        <button class="btn secondary small" data-action="cal-next" aria-label="Mes siguiente">→</button>
+      </div>
+      <div class="cal-grid">
+        ${dows.map(d => `<div class="cal-dow">${d}</div>`).join('')}
+        ${cells}
+      </div>
+      <div class="muted" style="font-size:11px;margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span>Leyenda:</span>
+        <span class="cal-event factura" style="display:inline-block;padding:2px 8px">Factura</span>
+        <span class="cal-event propuesta" style="display:inline-block;padding:2px 8px">Propuesta</span>
+        <span class="cal-event solicitud" style="display:inline-block;padding:2px 8px">Solicitud</span>
+        <span class="cal-event remision" style="display:inline-block;padding:2px 8px">Remisión</span>
+        <span class="cal-event post" style="display:inline-block;padding:2px 8px">Post</span>
+        <span class="cal-event pago" style="display:inline-block;padding:2px 8px">Pago</span>
+      </div>
+    </div>`;
+}
+
+/* =========================================================
+   14. REDES SOCIALES
+   ========================================================= */
+function openSocialPostModal(prefill){
+  const connected = DB.socialAccounts.filter(a => a.estado === 'conectado');
+  if(!connected.length) return toast('Conecta al menos una red en Configuración → Redes Sociales', 'error');
+  const netChecks = connected.map(a => `
+    <label class="net-check">
+      <input type="checkbox" value="${esc(a.id)}" ${prefill?.redes?.includes(a.id) ? 'checked' : ''}>
+      <span><b>${esc(a.red)}</b> <span class="muted">${esc(a.handle)}</span></span>
+    </label>`).join('');
+
+  const {backdrop} = openModal({
+    title: prefill ? 'Editar publicación' : 'Nueva publicación',
+    body:`
+      <label class="field">Texto *
+        <textarea id="sp-texto" placeholder="Escribe el contenido de la publicación…">${esc(prefill?.texto || '')}</textarea>
+      </label>
+      <h3>Redes</h3>
+      <div class="grid-2" id="sp-redes" style="gap:8px">${netChecks}</div>
+      <div class="grid-2" style="margin-top:14px">
+        <label class="field">Fecha
+          <input type="date" id="sp-fecha" value="${esc(prefill?.fecha || '')}">
+        </label>
+        <label class="field">Hora
+          <input type="time" id="sp-hora" value="${esc(prefill?.hora || '09:00')}">
+        </label>
+      </div>
+      <p class="muted" style="font-size:12px;margin:14px 0 0">Si dejas la fecha vacía se guarda como borrador. La publicación se envía a las redes conectadas.</p>`,
+    footer:`
+      <button class="btn secondary" data-close-modal>Cancelar</button>
+      <button class="btn secondary" id="sp-draft">Guardar borrador</button>
+      <button class="btn" id="sp-schedule">Programar</button>
+      <button class="btn" id="sp-now">Publicar ahora</button>`
+  });
+
+  const readNetworks = () => [...backdrop.querySelectorAll('#sp-redes input[type=checkbox]:checked')].map(i => i.value);
+  const paintChecks = () => {
+    backdrop.querySelectorAll('.net-check').forEach(l => {
+      l.classList.toggle('checked', l.querySelector('input').checked);
+    });
+  };
+  backdrop.addEventListener('change', e => {
+    if(e.target.matches('#sp-redes input[type=checkbox]')) paintChecks();
+  });
+  paintChecks();
+
+  const save = (estado) => {
+    const texto = backdrop.querySelector('#sp-texto').value.trim();
+    if(!texto) return toast('El texto es obligatorio', 'error');
+    const redes = readNetworks();
+    if(!redes.length) return toast('Selecciona al menos una red', 'error');
+    const fecha = backdrop.querySelector('#sp-fecha').value;
+    const hora = backdrop.querySelector('#sp-hora').value || '09:00';
+    if(estado === 'programado' && !fecha) return toast('Indica una fecha para programar', 'error');
+    if(estado === 'publicado'){
+      if(prefill){
+        prefill.texto = texto; prefill.redes = redes;
+        prefill.fecha = DEMO_TODAY; prefill.hora = hora; prefill.estado = 'publicado';
+      } else {
+        DB.socialPosts.push({id: nextPostId(), texto, redes, fecha: DEMO_TODAY, hora, estado:'publicado'});
+      }
+      closeModal();
+      toast('Publicación publicada');
+      router();
+      return;
+    }
+    if(prefill){
+      prefill.texto = texto; prefill.redes = redes;
+      prefill.fecha = fecha; prefill.hora = hora; prefill.estado = estado;
+    } else {
+      DB.socialPosts.push({id: nextPostId(), texto, redes, fecha, hora, estado});
+    }
+    closeModal();
+    toast(estado === 'programado' ? 'Publicación programada' : 'Borrador guardado');
+    router();
+  };
+
+  backdrop.querySelector('#sp-draft').addEventListener('click', () => save('borrador'));
+  backdrop.querySelector('#sp-schedule').addEventListener('click', () => save('programado'));
+  backdrop.querySelector('#sp-now').addEventListener('click', () => save('publicado'));
+}
+
+function deletePost(id){
+  const p = DB.socialPosts.find(x => x.id === id);
+  if(!p) return;
+  confirmDialog(`¿Eliminar la publicación ${p.id}?`).then(ok => {
+    if(!ok) return;
+    DB.socialPosts = DB.socialPosts.filter(x => x.id !== id);
+    toast('Publicación eliminada');
+    router();
+  });
+}
+function publishPostNow(id){
+  const p = DB.socialPosts.find(x => x.id === id);
+  if(!p) return;
+  p.estado = 'publicado';
+  p.fecha = DEMO_TODAY;
+  toast('Publicación publicada');
+  router();
+}
+
+function renderRedes(){
+  const accounts = DB.socialAccounts;
+  const totalFollowers = accounts.filter(a => a.estado === 'conectado').reduce((s,a) => s + a.seguidores, 0);
+  const conectadas = accounts.filter(a => a.estado === 'conectado').length;
+  const programados = DB.socialPosts.filter(p => p.estado === 'programado').length;
+  const publicadosMes = DB.socialPosts.filter(p => p.estado === 'publicado' && (p.fecha || '').slice(0,7) === '2026-12').length;
+
+  const acctsHtml = accounts.map(a => `
+    <div class="social-acct">
+      <div>
+        <div class="net">${esc(a.red)}</div>
+        <div class="handle">${esc(a.handle)}</div>
+        <div class="followers">${a.estado === 'conectado' ? a.seguidores.toLocaleString('es-DO') + ' seguidores' : 'Sin conexión'}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+        ${pill(a.estado === 'conectado' ? 'Conectado' : 'Desconectado', a.estado === 'conectado' ? 'ok' : 'gray')}
+        <button class="btn secondary small" data-action="toggle-social" data-id="${esc(a.id)}">${a.estado === 'conectado' ? 'Desconectar' : 'Conectar'}</button>
+      </div>
+    </div>`).join('');
+
+  const posts = DB.socialPosts.slice().sort((a,b) => {
+    if(a.estado === 'borrador' && b.estado !== 'borrador') return 1;
+    if(b.estado === 'borrador' && a.estado !== 'borrador') return -1;
+    return (a.fecha || '').localeCompare(b.fecha || '');
+  });
+
+  const rows = posts.length
+    ? posts.map(p => {
+        const redes = p.redes.map(id => (DB.socialAccounts.find(a => a.id === id) || {}).red || id).join(', ');
+        const acciones = [];
+        if(p.estado === 'borrador') acciones.push(`<button class="btn secondary small" data-action="edit-post" data-id="${esc(p.id)}">Editar</button>`);
+        if(p.estado === 'programado') acciones.push(`<button class="btn secondary small" data-action="publish-post" data-id="${esc(p.id)}">Publicar ahora</button>`);
+        acciones.push(`<button class="btn secondary small" data-action="delete-post" data-id="${esc(p.id)}">Eliminar</button>`);
+        return `<tr>
+          <td>${esc(p.id)}</td>
+          <td><div class="post-text" title="${esc(p.texto)}">${esc(p.texto)}</div></td>
+          <td>${esc(redes)}</td>
+          <td>${p.fecha ? fmtDate(p.fecha) : '—'} ${p.hora || ''}</td>
+          <td>${pill(cap(p.estado))}</td>
+          <td>${acciones.join(' ')}</td>
+        </tr>`;
+      }).join('')
+    : `<tr><td colspan="6"><div class="empty">Sin publicaciones todavía.</div></td></tr>`;
+
+  return `
+    <div class="heading">
+      <div>
+        <div class="eyebrow">Comunicación</div>
+        <h1>Redes Sociales</h1>
+        <p class="sub">Programa y publica contenido en tus redes.</p>
+      </div>
+      <div class="actions">
+        <button class="btn" data-action="new-post">＋ Nueva publicación</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="metric-label">Redes conectadas</div><div class="metric">${conectadas}/${accounts.length}</div><div class="delta">Perfiles activos</div></div>
+      <div class="card"><div class="metric-label">Seguidores totales</div><div class="metric">${totalFollowers.toLocaleString('es-DO')}</div><div class="delta">Suma de conectadas</div></div>
+      <div class="card"><div class="metric-label">Programados</div><div class="metric">${programados}</div><div class="delta">En cola</div></div>
+      <div class="card"><div class="metric-label">Publicados este mes</div><div class="metric">${publicadosMes}</div><div class="delta">Diciembre 2026</div></div>
+    </div>
+
+    <div class="panel" style="margin-bottom:20px">
+      <div class="panel-head"><h2>Cuentas</h2><a class="link" href="#/configuracion" data-config-tab="redes">Configurar redes →</a></div>
+      <div class="social-accounts">${acctsHtml}</div>
+    </div>
+
+    <div class="panel table-wrap">
+      <div class="panel-head"><h2>Cola de publicaciones</h2><span class="pill gray">${posts.length} publicaciones</span></div>
+      <table>
+        <thead><tr><th>ID</th><th>Texto</th><th>Redes</th><th>Fecha y hora</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+function renderFacturacion(){
+  const facts = DB.facturas;
+  const e = f => estadoFactura(f);
+  const activas = facts.filter(f => !['anulada','borrador'].includes(e(f)));
+  const totalFacturado = activas.reduce((s,f) => s + calcFactura(f).total, 0);
+  const cobrado = activas.reduce((s,f) => s + calcFactura(f).pagado, 0);
+  const porCobrar = activas.reduce((s,f) => s + calcFactura(f).saldo, 0);
+  const vencido = activas.filter(f => e(f) === 'vencida').reduce((s,f) => s + calcFactura(f).saldo, 0);
+  const filtros = ['todas','borrador','emitida','vencida','pagada','anulada'];
+  const pills = filtros.map(f => {
+    const n = f === 'todas' ? facts.length : facts.filter(x => e(x) === f).length;
+    return `<button class="filter-pill${ui.facturas.filtro === f ? ' active' : ''}"
+              data-filter="facturas" data-value="${f}">${f === 'todas' ? 'Todas' : cap(f)} (${n})</button>`;
+  }).join('');
+  const buckets = {'0-30':0,'31-60':0,'61-90':0,'+90':0};
+  activas.forEach(f => {
+    const saldo = calcFactura(f).saldo;
+    if(saldo <= 0) return;
+    const days = Math.floor((new Date(DEMO_TODAY) - new Date(f.vencimiento)) / 86400000);
+    if(days <= 30) buckets['0-30'] += saldo;
+    else if(days <= 60) buckets['31-60'] += saldo;
+    else if(days <= 90) buckets['61-90'] += saldo;
+    else buckets['+90'] += saldo;
+  });
+  const aging = Object.entries(buckets).map(([k,v]) => `
+    <div class="card">
+      <div class="metric-label">${k === '+90' ? 'Más de 90 días' : k + ' días'}</div>
+      <div class="metric" style="font-size:20px">${fmtMoney(v)}</div>
+    </div>`).join('');
+  const n = filteredRows('facturas').length;
+  return `
+    <div class="heading">
+      <div>
+        <div class="eyebrow">Gestión de cobros</div>
+        <h1>Facturación</h1>
+        <p class="sub">Emisión, cobros y seguimiento de facturas. Montos en USD.</p>
+      </div>
+      <div class="actions"><button class="btn" data-action="nueva-factura">＋ Nueva factura</button></div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="metric-label">Total facturado</div><div class="metric" style="font-size:20px">${fmtMoney(totalFacturado)}</div><div class="delta">Facturas emitidas</div></div>
+      <div class="card"><div class="metric-label">Cobrado</div><div class="metric" style="font-size:20px">${fmtMoney(cobrado)}</div><div class="delta">Pagos registrados</div></div>
+      <div class="card"><div class="metric-label">Por cobrar</div><div class="metric" style="font-size:20px">${fmtMoney(porCobrar)}</div><div class="delta">Saldo pendiente</div></div>
+      <div class="card"><div class="metric-label">Vencido</div><div class="metric" style="font-size:20px;color:#9b2c2c">${fmtMoney(vencido)}</div><div class="delta">Requiere gestión</div></div>
+    </div>
+    <div class="panel" style="margin-bottom:20px">
+      <div class="panel-head"><h2>Antigüedad de saldos</h2><span class="pill gray">USD</span></div>
+      <div class="cards" style="margin:0">${aging}</div>
+    </div>
+    <div class="toolbar">
+      <label class="sr-only" for="search-facturas">Buscar facturas</label>
+      <input id="search-facturas" class="search" data-search="facturas" type="search"
+             placeholder="Buscar factura, NCF o cliente…" value="${esc(ui.facturas.q)}">
+      <span class="pill gray" id="count-facturas" aria-live="polite">${n} ${n === 1 ? 'resultado' : 'resultados'}</span>
+    </div>
+    <div class="filters">${pills}</div>
+    <div class="panel table-wrap" id="table-facturas">${renderTable('facturas')}</div>`;
+}
+
+function renderFacturaDetalle(id){
+  const f = DB.facturas.find(x => x.id === id);
+  if(!f) return `<div class="empty">Factura no encontrada. <a class="link" href="#/facturacion">Volver a facturación</a></div>`;
+  const c = calcFactura(f);
+  const e = estadoFactura(f);
+  const cli = clienteById(f.clienteId);
+  const co = DB.company;
+  const lineas = f.lineas.map(l => `
+    <tr><td>${esc(l.desc)}</td><td class="num">${l.cant}</td><td class="num">${fmtMoney(l.precio)}</td>
+      <td class="num">${l.itbis ? '18%' : 'Exento'}</td>
+      <td class="num">${fmtMoney(round2(l.cant * l.precio * (l.itbis ? 1.18 : 1)))}</td></tr>`).join('');
+  const pagos = f.pagos.length
+    ? f.pagos.map(p => `<tr><td>${fmtDate(p.fecha)}</td><td>${esc(p.metodo)}</td><td class="num">${fmtMoney(p.monto)}</td></tr>`).join('')
+    : `<tr><td colspan="3"><div class="empty">Sin pagos registrados.</div></td></tr>`;
+  const acciones = [
+    f.estado === 'borrador' ? `<button class="btn" data-action="emitir" data-id="${esc(f.id)}">Emitir factura</button>` : '',
+    (e !== 'anulada' && c.saldo > 0.009) ? `<button class="btn secondary" data-action="pago" data-id="${esc(f.id)}">Registrar pago</button>` : '',
+    e !== 'anulada' ? `<button class="btn secondary" data-action="anular" data-id="${esc(f.id)}">Anular</button>` : '',
+    `<button class="btn secondary" data-action="print">Imprimir / PDF</button>`
+  ].filter(Boolean).join('');
+  return `
+    <div class="heading no-print">
+      <div><div class="eyebrow">Facturación</div><h1>Factura ${esc(f.id)}</h1><p class="sub">Detalle, cobros y estado. Montos en USD.</p></div>
+      <div class="actions"><a class="btn secondary" href="#/facturacion">← Volver</a>${acciones}</div>
+    </div>
+    <div class="invoice">
+      <div class="invoice-head">
+        <div>
+          <div class="invoice-title">BGIC</div>
+          <div class="muted" style="font-size:12px">
+            ${esc(co.nombre)}<br>
+            RNC ${esc(co.rnc)} · ${esc(co.direccion)}<br>
+            ${esc(co.telefono)} · ${esc(co.correo)}
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div><b>Factura:</b> ${esc(f.id)}</div>
+          <div><b>NCF:</b> ${esc(f.ncf || 'Pendiente de emisión')}</div>
+          <div><b>Fecha:</b> ${fmtDate(f.fecha)}</div>
+          <div><b>Vence:</b> ${fmtDate(f.vencimiento)}</div>
+          <div style="margin-top:6px">${pill(cap(e), PILL_ESTADO[e])}</div>
+        </div>
+      </div>
+      <div class="invoice-client">
+        <div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.1em">Facturar a</div>
+        <div><b>${esc(cli.nombre)}</b></div>
+        <div class="muted" style="font-size:12px">${esc(cli.contacto || '')}${cli.rnc ? ' · RNC ' + esc(cli.rnc) : ''}</div>
+        <div class="muted" style="font-size:12px">${esc(cli.correo || '')}</div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Descripción</th><th class="num">Cant.</th><th class="num">Precio</th><th class="num">ITBIS</th><th class="num">Importe</th></tr></thead>
+        <tbody>${lineas}</tbody>
+      </table></div>
+      <div class="totales">
+        <div><span>Subtotal</span><span>${fmtMoney(c.sub)}</span></div>
+        <div><span>ITBIS (18%)</span><span>${fmtMoney(c.itb)}</span></div>
+        <div class="total"><span>Total</span><span>${fmtMoney(c.total)}</span></div>
+        <div><span>Pagado</span><span>${fmtMoney(c.pagado)}</span></div>
+        <div class="total"><span>Saldo</span><span>${fmtMoney(c.saldo)}</span></div>
+      </div>
+      <h3>Pagos registrados</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Fecha</th><th>Método</th><th class="num">Monto</th></tr></thead>
+        <tbody>${pagos}</tbody>
+      </table></div>
+    </div>`;
+}
+
+/* =========================================================
+   15. PAGOS / TIENDA (PayPal)
+   ========================================================= */
+async function renderPagos(){
+  let pagos = [];
+  let apiOk = false;
+  try {
+    const res = await fetch('/api/paypal/payments', { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data)) { pagos = data; apiOk = true; }
+    }
+  } catch (e) { /* sin backend todavía */ }
+  if (!apiOk) pagos = DB.pagos;
+
+  const total = pagos.reduce((s,p) => s + (Number(p.monto) || 0), 0);
+  const completados = pagos.filter(p => (p.estado || 'completado') === 'completado').length;
+  const pendientes = pagos.filter(p => p.estado === 'pendiente').length;
+
+  const filas = pagos.length
+    ? pagos.map(p => `
+        <tr>
+          <td>${esc(p.id)}</td>
+          <td>${fmtDate(p.fecha)}</td>
+          <td>${esc(p.cliente || '—')}</td>
+          <td>${esc(p.concepto || 'Tienda BGIC')}</td>
+          <td class="num">${fmtMoney(p.monto)}</td>
+          <td>${pill(cap(p.estado || 'completado'), PILL[p.estado || 'completado'] || 'ok')}</td>
+          <td>${p.reciboUrl && p.reciboUrl !== '#'
+            ? `<a class="link" href="${esc(p.reciboUrl)}" target="_blank" rel="noopener">Recibo</a>`
+            : '<span class="muted">—</span>'}</td>
+        </tr>`).join('')
+    : `<tr><td colspan="7"><div class="empty">Sin pagos registrados todavía.</div></td></tr>`;
+
+  const cuenta = DB.company.paypalAccount || 'fedorabueno@gmail.com';
+
+  return `
+    <div class="heading">
+      <div>
+        <div class="eyebrow">Tienda BGIC</div>
+        <h1>Pagos / Tienda</h1>
+        <p class="sub">Cobros recibidos por PayPal reflejados en el panel.</p>
+      </div>
+      <div class="actions">
+        <span class="pill ${apiOk ? '' : 'info'}">${apiOk ? 'PayPal · en vivo' : 'PayPal · local'}</span>
+        <span class="pill gray">Cuenta: ${esc(cuenta)}</span>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="metric-label">Pagos totales</div><div class="metric">${pagos.length}</div><div class="delta">${completados} completados · ${pendientes} pendientes</div></div>
+      <div class="card"><div class="metric-label">Ingresos (USD)</div><div class="metric" style="font-size:20px">${fmtMoney(total)}</div><div class="delta">Suma de pagos recibidos</div></div>
+      <div class="card"><div class="metric-label">Cuenta receptora</div><div class="metric" style="font-size:14px;word-break:break-all">${esc(cuenta)}</div><div class="delta">PayPal Business</div></div>
+      <div class="card"><div class="metric-label">Estado API</div><div class="metric" style="font-size:18px">${apiOk ? 'Conectada' : 'Pendiente'}</div><div class="delta">${apiOk ? '/api/paypal/payments' : 'Configura las Vercel Functions'}</div></div>
+    </div>
+
+    ${!apiOk ? `<div class="panel" style="border-color:#cfe0f3;background:#f3f8fd;margin-bottom:18px">
+      <b>Integración PayPal lista para activar.</b>
+      <p class="muted" style="font-size:13px;margin:6px 0 0">
+        Cuando despliegues las funciones <code>api/paypal/orders.js</code>, <code>api/paypal/capture.js</code> y <code>api/paypal/payments.js</code> en tu repo,
+        los pagos aparecerán en vivo. Configura <code>PAYPAL_CLIENT_ID</code> y <code>PAYPAL_CLIENT_SECRET</code> en Vercel → Settings → Environment Variables.
+      </p>
+    </div>` : ''}
+
+    <div class="panel table-wrap">
+      <div class="panel-head"><h2>Pagos recibidos</h2><span class="pill gray">${pagos.length} pagos</span></div>
+      <table>
+        <thead><tr><th>ID</th><th>Fecha</th><th>Cliente</th><th>Concepto</th><th class="num">Monto</th><th>Estado</th><th>Recibo</th></tr></thead>
+        <tbody>${filas}</tbody>
+      </table>
+    </div>`;
+}
+
+/* =========================================================
+   16. CONFIGURACIÓN
+   ========================================================= */
+function renderConfiguracion(){
+  const tabs = [
+    {key:'perfil', label:'Perfil'},
+    {key:'redes', label:'Redes Sociales'},
+    {key:'integraciones', label:'Integraciones'},
+    {key:'automatizaciones', label:'Automatizaciones'},
+    {key:'seguridad', label:'Seguridad'},
+    {key:'preferencias', label:'Preferencias'}
+  ];
+  const tabsHtml = tabs.map(t => `<button class="tab${configTab === t.key ? ' active' : ''}" data-config-tab="${t.key}">${t.label}</button>`).join('');
+  const co = DB.company;
+  let body = '';
+
+  if(configTab === 'perfil'){
+    body = `
+      <div class="panel" style="max-width:820px">
+        <h2>Datos de la empresa</h2>
+        <p class="sub" style="margin:0 0 14px;font-size:13px">Estos datos aparecen en las facturas, propuestas y correos generados.</p>
+        <div class="grid-2">
+          <label class="field">Razón social *
+            <input id="co-nombre" value="${esc(co.nombre)}">
+          </label>
+          <label class="field">RNC *
+            <input id="co-rnc" value="${esc(co.rnc)}">
+          </label>
+        </div>
+        <label class="field" style="margin-top:12px">Dirección
+          <input id="co-direccion" value="${esc(co.direccion)}">
+        </label>
+        <div class="grid-2" style="margin-top:12px">
+          <label class="field">Teléfono
+            <input id="co-telefono" value="${esc(co.telefono)}">
+          </label>
+          <label class="field">Correo
+            <input id="co-correo" type="email" value="${esc(co.correo)}">
+          </label>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <label class="field">Sitio web
+            <input id="co-web" value="${esc(co.web)}">
+          </label>
+          <label class="field">Moneda
+            <select id="co-moneda">
+              <option ${co.moneda === 'USD' ? 'selected' : ''}>USD</option>
+              <option ${co.moneda === 'DOP' ? 'selected' : ''}>DOP</option>
+              <option ${co.moneda === 'EUR' ? 'selected' : ''}>EUR</option>
+            </select>
+          </label>
+        </div>
+        <label class="field" style="margin-top:12px">Cuenta PayPal receptora
+          <input id="co-paypal" type="email" value="${esc(co.paypalAccount || '')}" placeholder="correo@paypal.com">
+        </label>
+        <p class="muted" style="font-size:12px;margin:6px 0 0">Los pagos de la tienda se reflejan en el módulo Pagos / Tienda.</p>
+        <button class="btn" style="margin-top:14px" data-action="save-company">Guardar datos</button>
+      </div>
+
+      <div class="panel" style="max-width:820px;margin-top:18px">
+        <h2>Perfil administrador</h2>
+        <p><b>Usuario:</b> fedorabueno@gmail.com</p>
+        <p><b>Rol:</b> Superusuario</p>
+        <p><b>Zona horaria:</b> America/Santo_Domingo</p>
+      </div>`;
+  } else if(configTab === 'redes'){
+    const cards = DB.socialAccounts.map(a => `
+      <div class="integration">
+        <div style="flex:1;min-width:220px">
+          <div class="name">${esc(a.red)}</div>
+          <div class="desc">${esc(a.handle)} · ${a.estado === 'conectado' ? a.seguidores.toLocaleString('es-DO') + ' seguidores' : 'Sin conexión'}</div>
+          <div class="meta">${a.estado === 'conectado' ? 'Conectada y lista para publicar' : 'Conéctala para publicar contenido'}</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          ${pill(a.estado === 'conectado' ? 'Conectado' : 'Desconectado', a.estado === 'conectado' ? 'ok' : 'gray')}
+          <button class="btn secondary small" data-action="edit-social" data-id="${esc(a.id)}">Editar</button>
+          <button class="btn secondary small" data-action="toggle-social" data-id="${esc(a.id)}">${a.estado === 'conectado' ? 'Desconectar' : 'Conectar'}</button>
+        </div>
+      </div>`).join('');
+    body = `
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Redes sociales</h2>
+          <button class="btn" data-action="add-social">＋ Añadir red</button>
+        </div>
+        <p class="sub" style="margin:0 0 14px;font-size:13px">Conecta tus cuentas para programar publicaciones desde el módulo de Redes Sociales.</p>
+        ${cards}
+      </div>`;
+  } else if(configTab === 'integraciones'){
+    const cards = DB.integraciones.map(i => `
+      <div class="integration">
+        <div style="flex:1;min-width:220px">
+          <div class="name">${esc(i.nombre)}</div>
+          <div class="desc">${esc(i.desc)}</div>
+          <div class="meta">
+            ${i.estado === 'conectado' ? 'Última sync: ' + esc(i.ultimaSync || '—') : 'Sin conexión'}
+            · Intervalo: ${esc(i.intervalo || '—')}
+            ${i.workspace ? '· ' + esc(i.workspace) : ''}
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          ${pill(i.estado === 'conectado' ? 'Conectado' : 'Desconectado', i.estado === 'conectado' ? 'ok' : 'gray')}
+          <button class="btn secondary small" data-action="config-integracion" data-id="${esc(i.id)}">Configurar</button>
+          <button class="btn secondary small" data-action="toggle-integracion" data-id="${esc(i.id)}">${i.estado === 'conectado' ? 'Desconectar' : 'Conectar'}</button>
+        </div>
+      </div>`).join('');
+    body = `
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Integraciones</h2>
+          <button class="btn" data-action="new-integracion">＋ Nueva integración</button>
+        </div>
+        ${cards}
+        <p class="muted" style="font-size:12px;margin:14px 0 0">Las credenciales se almacenan de forma segura en el servidor.</p>
+      </div>`;
+  } else if(configTab === 'automatizaciones'){
+    const rules = [
+      {id:'r1', t:'Cuando una propuesta pasa a "Enviada", crear evento en Google Calendar.', on:true},
+      {id:'r2', t:'Cuando una factura vence, crear tarea de cobro.', on:true},
+      {id:'r3', t:'Cuando se registra una solicitud, crear tarjeta en Kanban en "Por revisar".', on:true},
+      {id:'r4', t:'Cuando se programa una publicación, crear evento en Google Calendar.', on:true},
+      {id:'r5', t:'Cuando se recibe un pago PayPal, crear registro en el módulo Pagos.', on:true},
+      {id:'r6', t:'Cuando un cliente queda sin respuesta 72h, escalar prioridad.', on:false},
+      {id:'r7', t:'Enviar resumen semanal por correo (lunes 08:00).', on:false}
+    ];
+    body = `
+      <div class="panel" style="max-width:820px">
+        <h2>Automatizaciones</h2>
+        <p class="sub" style="margin:0 0 12px;font-size:13px">Reglas que conectan los módulos entre sí.</p>
+        ${rules.map(r => `<div class="rule">
+          <div style="flex:1"><div style="font-size:13px;font-weight:600">${esc(r.t)}</div></div>
+          <label class="switch"><input type="checkbox" ${r.on ? 'checked' : ''} data-rule="${esc(r.id)}"><span class="slider"></span></label>
+        </div>`).join('')}
+      </div>`;
+  } else if(configTab === 'seguridad'){
+    body = `
+      <div class="panel" style="max-width:820px">
+        <h2>Seguridad</h2>
+        <div class="rule"><div><b>Autenticación de dos factores</b><div class="muted" style="font-size:12px">TOTP o SMS para superusuarios.</div></div><span class="pill warn">Pendiente</span></div>
+        <div class="rule"><div><b>Sesiones activas</b><div class="muted" style="font-size:12px">1 sesión · Santo Domingo, R.D.</div></div><button class="btn secondary small" data-action="info-toast" data-msg="No hay sesiones para revocar.">Revocar</button></div>
+        <div class="rule"><div><b>API keys globales</b><div class="muted" style="font-size:12px">Claves para integraciones y webhooks.</div></div><button class="btn secondary small" data-action="info-toast" data-msg="Gestión de claves próximamente.">Gestionar</button></div>
+        <div class="rule"><div><b>Registro de auditoría</b><div class="muted" style="font-size:12px">Últimos eventos críticos (emitir/anular facturas).</div></div><span class="pill gray">Ver log</span></div>
+      </div>`;
+  } else if(configTab === 'preferencias'){
+    body = `
+      <div class="panel" style="max-width:820px">
+        <h2>Preferencias</h2>
+        <div class="grid-2">
+          <label class="field">Idioma
+            <select><option>Español</option><option>English</option></select>
+          </label>
+          <label class="field">Formato de fecha
+            <select><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option></select>
+          </label>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <label class="field">ITBIS por defecto
+            <input type="number" value="18" min="0" max="30">
+          </label>
+          <label class="field">Días de vencimiento por defecto
+            <input type="number" value="30" min="1">
+          </label>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <label class="field">Notificaciones
+            <select><option>Correo + panel</option><option>Solo panel</option><option>Desactivadas</option></select>
+          </label>
+          <label class="field">Tema
+            <select><option>Claro</option><option>Oscuro (próximamente)</option></select>
+          </label>
+        </div>
+        <button class="btn" style="margin-top:14px" data-action="info-toast" data-msg="Preferencias guardadas.">Guardar preferencias</button>
+      </div>`;
+  }
+  return `
+    <div class="heading">
+      <div><div class="eyebrow">Administración</div><h1>Configuración</h1><p class="sub">Perfil, redes sociales, integraciones y automatizaciones del panel.</p></div>
+    </div>
+    <div class="tabs">${tabsHtml}</div>
+    ${body}`;
+}
+
+function saveCompany(){
+  const g = id => (document.getElementById(id)?.value || '').trim();
+  const nombre = g('co-nombre');
+  const rnc = g('co-rnc');
+  if(!nombre) return toast('La razón social es obligatoria', 'error');
+  if(!rnc) return toast('El RNC es obligatorio', 'error');
+  DB.company = {
+    nombre, rnc,
+    direccion: g('co-direccion'),
+    telefono: g('co-telefono'),
+    correo: g('co-correo'),
+    web: g('co-web'),
+    moneda: document.getElementById('co-moneda')?.value || 'USD',
+    paypalAccount: g('co-paypal') || DB.company.paypalAccount
+  };
+  const sf = document.getElementById('side-foot');
+  if(sf) sf.innerHTML = `${esc(DB.company.nombre)}<br>Panel interno`;
+  toast('Datos de la empresa actualizados');
+  router();
+}
+
+function toggleSocial(id){
+  const a = DB.socialAccounts.find(x => x.id === id);
+  if(!a) return;
+  a.estado = a.estado === 'conectado' ? 'desconectado' : 'conectado';
+  if(a.estado === 'conectado' && a.seguidores === 0) a.seguidores = Math.floor(Math.random()*500) + 100;
+  toast(`${a.red} ${a.estado === 'conectado' ? 'conectada' : 'desconectada'}`);
+  router();
+}
+function editSocial(id){
+  const a = DB.socialAccounts.find(x => x.id === id);
+  if(!a) return;
+  const {backdrop} = openModal({
+    title:'Editar ' + a.red,
+    body:`
+      <label class="field">Handle / usuario *
+        <input id="es-handle" value="${esc(a.handle)}">
+      </label>
+      <label class="field" style="margin-top:12px">Seguidores
+        <input id="es-seg" type="number" min="0" value="${a.seguidores}">
+      </label>`,
+    footer:`<button class="btn secondary" data-close-modal>Cancelar</button>
+            <button class="btn" id="es-save">Guardar</button>`
+  });
+  backdrop.querySelector('#es-save').addEventListener('click', () => {
+    const h = backdrop.querySelector('#es-handle').value.trim();
+    if(!h) return toast('El handle es obligatorio', 'error');
+    a.handle = h;
+    a.seguidores = Number(backdrop.querySelector('#es-seg').value) || 0;
+    closeModal();
+    toast('Red actualizada');
+    router();
+  });
+}
+function addSocial(){
+  const {backdrop} = openModal({
+    title:'Añadir red social',
+    body:`
+      <label class="field">Red *
+        <select id="as-red">
+          <option>LinkedIn</option><option>Instagram</option><option>X (Twitter)</option>
+          <option>Facebook</option><option>TikTok</option><option>YouTube</option>
+        </select>
+      </label>
+      <label class="field" style="margin-top:12px">Handle / usuario *
+        <input id="as-handle" placeholder="@cuenta">
+      </label>`,
+    footer:`<button class="btn secondary" data-close-modal>Cancelar</button>
+            <button class="btn" id="as-save">Añadir</button>`
+  });
+  backdrop.querySelector('#as-save').addEventListener('click', () => {
+    const red = backdrop.querySelector('#as-red').value;
+    const handle = backdrop.querySelector('#as-handle').value.trim();
+    if(!handle) return toast('El handle es obligatorio', 'error');
+    if(DB.socialAccounts.some(a => a.red === red)) return toast('Esa red ya existe', 'error');
+    DB.socialAccounts.push({
+      id: red.toLowerCase().replace(/\s+/g,'').slice(0,10),
+      red, handle, seguidores:0, estado:'desconectado'
+    });
+    closeModal();
+    toast('Red añadida');
+    router();
+  });
+}
+
+function openIntegrationModal(id){
+  const integ = id ? DB.integraciones.find(i => i.id === id) : null;
+  const isNew = !integ;
+  const data = integ || {id:'', nombre:'', desc:'', estado:'desconectado', apiKey:'', workspace:'', ultimaSync:'', intervalo:'15 min', webhook:''};
+  const {backdrop} = openModal({
+    title: isNew ? 'Nueva integración' : 'Configurar ' + data.nombre,
+    body:`
+      <div class="grid-2">
+        <label class="field">Nombre *
+          <input id="int-nombre" value="${esc(data.nombre)}" ${isNew ? '' : 'readonly'}>
+        </label>
+        <label class="field">Estado
+          <select id="int-estado">
+            <option value="conectado" ${data.estado === 'conectado' ? 'selected' : ''}>Conectado</option>
+            <option value="desconectado" ${data.estado === 'desconectado' ? 'selected' : ''}>Desconectado</option>
+          </select>
+        </label>
+      </div>
+      <label class="field" style="margin-top:12px">Descripción
+        <input id="int-desc" value="${esc(data.desc || '')}" placeholder="¿Para qué sirve esta integración?">
+      </label>
+      <label class="field" style="margin-top:12px">API Key / Token
+        <input id="int-key" type="password" value="${esc(data.apiKey || '')}" placeholder="••••••••">
+      </label>
+      <div class="grid-2" style="margin-top:12px">
+        <label class="field">Workspace / Calendar ID
+          <input id="int-workspace" value="${esc(data.workspace || '')}">
+        </label>
+        <label class="field">Intervalo de sincronización
+          <select id="int-intervalo">
+            ${['5 min','15 min','1 hora','Manual','Webhook'].map(o => `<option ${data.intervalo === o ? 'selected' : ''}>${o}</option>`).join('')}
+          </select>
+        </label>
+      </div>
+      <label class="field" style="margin-top:12px">Webhook (opcional)
+        <input id="int-webhook" value="${esc(data.webhook || '')}" placeholder="https://...">
+      </label>`,
+    footer:`<button class="btn secondary" data-close-modal>Cancelar</button>
+            <button class="btn" id="int-save">Guardar</button>`
+  });
+  backdrop.querySelector('#int-save').addEventListener('click', () => {
+    const nombre = backdrop.querySelector('#int-nombre').value.trim();
+    if(!nombre) return toast('El nombre es obligatorio', 'error');
+    const payload = {
+      nombre,
+      desc: backdrop.querySelector('#int-desc').value.trim() || 'Integración personalizada',
+      estado: backdrop.querySelector('#int-estado').value,
+      apiKey: backdrop.querySelector('#int-key').value,
+      workspace: backdrop.querySelector('#int-workspace').value.trim(),
+      intervalo: backdrop.querySelector('#int-intervalo').value,
+      webhook: backdrop.querySelector('#int-webhook').value.trim()
+    };
+    if(isNew){
+      DB.integraciones.push({id: 'int-' + Math.random().toString(36).slice(2,7), ultimaSync:'', ...payload});
+    } else {
+      Object.assign(integ, payload);
+    }
+    closeModal();
+    toast(isNew ? 'Integración añadida' : 'Integración actualizada');
+    router();
+  });
+}
+function toggleIntegracion(id){
+  const i = DB.integraciones.find(x => x.id === id);
+  if(!i) return;
+  i.estado = i.estado === 'conectado' ? 'desconectado' : 'conectado';
+  i.ultimaSync = i.estado === 'conectado' ? '2026-12-15 10:00' : '';
+  toast(`${i.nombre} ${i.estado === 'conectado' ? 'conectado' : 'desconectado'}`);
+  router();
+}
+
+/* =========================================================
+   17. KANBAN
+   ========================================================= */
+function openKanbanCardModal(id){
+  const k = DB.kanban.find(x => x.id === id);
+  if(!k) return;
+  const cli = clienteById(k.clienteId);
+  openModal({
+    title: k.titulo,
+    body: `
+      <div class="grid-2">
+        <div><div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Referencia</div><div><b>${esc(k.ref)}</b></div></div>
+        <div><div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Tipo</div><div>${esc(k.tipo)}</div></div>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <div><div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Cliente</div><div>${esc(cli.nombre)}</div></div>
+        <div><div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Prioridad</div><div>${pill(k.prioridad)}</div></div>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <div><div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Fecha</div><div>${fmtDate(k.fecha)}</div></div>
+        <div><div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Estado</div><div>${pill(k.estado.replace('_',' '))}</div></div>
+      </div>
+      <div style="margin-top:14px">
+        <button class="btn secondary small" data-action="open-client" data-client="${esc(k.clienteId)}">Abrir expediente del cliente</button>
+      </div>`,
+    footer:`<button class="btn secondary" data-close-modal>Cerrar</button>`
+  });
+}
+
+/* =========================================================
+   18. ROUTER
+   ========================================================= */
+const LABELS = {
+  dashboard:'Resumen general', solicitudes:'Solicitudes', clientes:'Clientes',
+  propuestas:'Propuestas', facturacion:'Facturación', pagos:'Pagos / Tienda',
+  documentos:'Documentos', kanban:'Kanban', calendario:'Calendario',
+  redes:'Redes Sociales', servicios:'Servicios', configuracion:'Configuración'
+};
+const routes = {
+  dashboard: renderDashboard,
+  solicitudes: () => listView('solicitudes', { action: `<button class="btn" data-action="new-solicitud">＋ Registrar solicitud</button>` }),
+  clientes: () => listView('clientes', { action: `<button class="btn" data-action="new-client">＋ Añadir cliente</button>` }),
+  propuestas: () => listView('propuestas', { action: `<button class="btn" data-action="new-propuesta">＋ Nueva propuesta</button>` }),
+  facturacion: (param) => param ? renderFacturaDetalle(param) : renderFacturacion(),
+  pagos: renderPagos,
+  documentos: renderDocumentos,
+  kanban: renderKanban,
+  calendario: renderCalendario,
+  redes: renderRedes,
+  servicios: renderServicios,
+  configuracion: renderConfiguracion
+};
+function parseHash(){
+  const h = location.hash.replace(/^#\/?/, '');
+  const [view, ...rest] = h.split('/');
+  return {view: view || 'dashboard', param: rest.join('/')};
+}
+
+async function router(){
+  const {view, param} = parseHash();
+  const key = routes[view] ? view : 'dashboard';
+  const viewEl = $('#view');
+  closeModal();
+
+  const result = routes[key](param);
+  const html = (result && typeof result.then === 'function') ? await result : result;
+  viewEl.innerHTML = html;
+
+  $$('#nav a').forEach(a => {
+    const active = a.dataset.view === key;
+    a.classList.toggle('active', active);
+    if(active) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+
+  const label = LABELS[key] || key;
+  $('#crumb').textContent = param ? `${label} / ${param}` : label;
+  document.title = `BGIC | ${label}`;
+
+  /* Cierra solo el menú móvil */
+  const side = document.getElementById('side');
+  if(side) side.classList.remove('open');
+  syncOverlay();
+  viewEl.focus({preventScroll:true});
+}
+
+/* =========================================================
+   19. EVENTOS
+   ========================================================= */
+const viewEl = $('#view');
+let searchTimer;
+
+viewEl.addEventListener('input', e => {
+  const inp = e.target.closest('[data-search]');
+  if(!inp) return;
+  const id = inp.dataset.search;
+  ui[id].q = inp.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => refreshTable(id), 160);
+});
+
+document.addEventListener('click', e => {
+  const tab = e.target.closest('[data-config-tab]');
+  if(tab){
+    configTab = tab.dataset.configTab;
+    if(location.hash !== '#/configuracion') location.hash = '#/configuracion';
+    else router();
+    return;
+  }
+  const act = e.target.closest('[data-action]');
+  if(act){
+    const a = act.dataset.action;
+    if(a === 'info-toast') toast(act.dataset.msg || 'Listo');
+    if(a === 'nueva-factura') openInvoiceModal();
+    if(a === 'new-client') openNewClientModal();
+    if(a === 'new-solicitud') openNewSolicitudModal();
+    if(a === 'new-propuesta') openNewPropuestaModal();
+    if(a === 'upload-doc') openUploadDocModal();
+    if(a === 'new-post') openSocialPostModal();
+    if(a === 'edit-post'){
+      const p = DB.socialPosts.find(x => x.id === act.dataset.id);
+      if(p) openSocialPostModal(p);
+    }
+    if(a === 'publish-post') publishPostNow(act.dataset.id);
+    if(a === 'delete-post') deletePost(act.dataset.id);
+    if(a === 'toggle-social') toggleSocial(act.dataset.id);
+    if(a === 'edit-social') editSocial(act.dataset.id);
+    if(a === 'add-social') addSocial();
+    if(a === 'save-company') saveCompany();
+    if(a === 'open-servicio') openServicioModal(act.dataset.n);
+    if(a === 'svc-doc-gen') genSvcDoc(act.dataset.n);
+    if(a === 'svc-doc-regen') regenSvcDoc(act.dataset.n, Number(act.dataset.idx));
+    if(a === 'svc-doc-view') viewSvcDoc(act.dataset.n, Number(act.dataset.idx));
+    if(a === 'convertir'){
+      const p = DB.propuestas.find(x => x.ref === act.dataset.id);
+      if(p) openInvoiceModal({clienteId:p.clienteId, propuestaId:p.ref, lineas:p.lineas});
+    }
+    if(a === 'print') window.print();
+    if(a === 'emitir') emitirFactura(act.dataset.id);
+    if(a === 'pago') openPagoModal(act.dataset.id);
+    if(a === 'anular') anularFactura(act.dataset.id);
+    if(a === 'open-client') openClientModal(act.dataset.client);
+    if(a === 'remitir') doRemitir(act.dataset.client);
+    if(a === 'sync-gcal'){
+      const gcal = DB.integraciones.find(i => i.id === 'gcal');
+      if(gcal && gcal.estado !== 'conectado') return toast('Google Calendar está desconectado. Configúralo en Configuración → Integraciones.', 'error');
+      if(gcal) gcal.ultimaSync = '2026-12-15 10:00';
+      toast('Calendario sincronizado con Google Calendar');
+      router();
+    }
+    if(a === 'cal-prev'){ calState.month--; if(calState.month < 0){ calState.month = 11; calState.year--; } router(); }
+    if(a === 'cal-next'){ calState.month++; if(calState.month > 11){ calState.month = 0; calState.year++; } router(); }
+    if(a === 'cal-today'){ calState = {year: 2026, month: 11}; router(); }
+    if(a === 'kanban-card') openKanbanCardModal(act.dataset.id);
+    if(a === 'config-integracion') openIntegrationModal(act.dataset.id);
+    if(a === 'new-integracion') openIntegrationModal();
+    if(a === 'toggle-integracion') toggleIntegracion(act.dataset.id);
+    return;
+  }
+  const th = e.target.closest('th[data-sort]');
+  if(th){
+    const id = th.dataset.table;
+    const key = th.dataset.sort;
+    const s = ui[id].sort;
+    if(s.key === key) s.dir = s.dir === 'asc' ? 'desc' : 'asc';
+    else { s.key = key; s.dir = 'asc'; }
+    refreshTable(id);
+    return;
+  }
+  const fp = e.target.closest('[data-filter]');
+  if(fp){
+    const id = fp.dataset.filter;
+    ui[id].filtro = fp.dataset.value;
+    router();
+    return;
+  }
+});
+
+/* Kanban drag & drop */
+viewEl.addEventListener('dragstart', e => {
+  const card = e.target.closest('.kanban-card');
+  if(card){
+    e.dataTransfer.setData('text/plain', card.dataset.id);
+    e.dataTransfer.effectAllowed = 'move';
+    card.style.opacity = '0.5';
+  }
+});
+viewEl.addEventListener('dragend', e => {
+  const card = e.target.closest('.kanban-card');
+  if(card) card.style.opacity = '';
+  $$('.kanban-col.drag-over').forEach(c => c.classList.remove('drag-over'));
+});
+viewEl.addEventListener('dragover', e => {
+  const col = e.target.closest('.kanban-col');
+  if(col){ e.preventDefault(); col.classList.add('drag-over'); }
+});
+viewEl.addEventListener('dragleave', e => {
+  const col = e.target.closest('.kanban-col');
+  if(col && !col.contains(e.relatedTarget)) col.classList.remove('drag-over');
+});
+viewEl.addEventListener('drop', e => {
+  const col = e.target.closest('.kanban-col');
+  if(!col) return;
+  e.preventDefault();
+  col.classList.remove('drag-over');
+  const id = e.dataTransfer.getData('text/plain');
+  const card = DB.kanban.find(k => k.id === id);
+  if(card && card.estado !== col.dataset.col){
+    card.estado = col.dataset.col;
+    toast('Tarjeta movida a ' + KANBAN_COLS.find(c => c.key === card.estado).label);
+    router();
+  }
+});
+
+/* Menú móvil */
+const sideEl = document.getElementById('side');
+const overlayEl = document.getElementById('overlay');
+const menuToggle = document.getElementById('menu-toggle');
+
+function isMobile(){ return window.innerWidth <= 1050; }
+
+function syncOverlay(){
+  const open = sideEl && sideEl.classList.contains('open');
+  overlayEl.classList.toggle('show', open && isMobile());
+}
+
+if(menuToggle){
+  menuToggle.addEventListener('click', () => {
+    if(isMobile()){
+      sideEl.classList.toggle('open');
+      syncOverlay();
+    }
+  });
+}
+
+overlayEl.addEventListener('click', () => {
+  if(sideEl) sideEl.classList.remove('open');
+  overlayEl.classList.remove('show');
+});
+
+window.addEventListener('resize', () => {
+  if(!isMobile()){
+    if(sideEl) sideEl.classList.remove('open');
+    overlayEl.classList.remove('show');
+  }
+});
+
+window.addEventListener('hashchange', router);
+
+/* =========================================================
+   20. INICIO
+   ========================================================= */
+router();
+</script>
+
+</body></html>
